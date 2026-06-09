@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contacto – Psicopeconalma | Lic. Luciana Fleita</title>
+  <meta name="description" content="Agendá tu sesión con Lic. Luciana Fleita. Atención presencial en Andresito, Misiones y virtual para todo el país.">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    /* ── Main contact layout ── */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.3fr;
+      gap: 60px;
+      align-items: start;
+    }
+
+    /* ── Info column ── */
+    .contact-info-col h2 { font-size: 2rem; color: var(--dark); margin-bottom: 14px; }
+    .contact-info-col p  { color: var(--text-light); line-height: 1.85; margin-bottom: 32px; }
+
+    .contact-cards { display: flex; flex-direction: column; gap: 14px; margin-bottom: 36px; }
+    .contact-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      padding: 18px 20px;
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      transition: var(--transition);
+    }
+    .contact-card:hover { transform: translateX(5px); border-color: rgba(228,22,107,0.2); box-shadow: var(--shadow-sm); }
+    .contact-card-icon {
+      width: 48px; height: 48px;
+      border-radius: 12px;
+      background: var(--pink-light);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--pink);
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+    .contact-card-icon.green { background: #E8F5E9; color: #2E7D32; }
+    .contact-card-icon.blue  { background: #E3F2FD; color: #1565C0; }
+    .contact-card-text strong { display: block; font-size: 0.88rem; color: var(--dark); margin-bottom: 2px; }
+    .contact-card-text span   { font-size: 0.9rem; color: var(--text-light); }
+    .contact-card-text a      { font-size: 0.9rem; color: var(--pink); font-weight: 600; }
+
+    /* Quick CTA buttons */
+    .quick-ctás { display: flex; flex-direction: column; gap: 12px; }
+    .quick-cta-btn {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px 22px;
+      border-radius: var(--radius);
+      border: 2px solid;
+      transition: var(--transition);
+      font-weight: 600;
+    }
+    .quick-cta-btn.wa {
+      background: #25D366;
+      border-color: #25D366;
+      color: white;
+    }
+    .quick-cta-btn.wa:hover { background: #1ea855; transform: translateY(-2px); box-shadow: 0 8px 25px rgba(37,211,102,0.4); }
+    .quick-cta-btn.ig {
+      background: white;
+      border-color: var(--border);
+      color: var(--text);
+    }
+    .quick-cta-btn.ig:hover { border-color: var(--pink); color: var(--pink); transform: translateY(-2px); }
+    .quick-cta-btn .qcta-icon { font-size: 1.4rem; }
+    .quick-cta-btn .qcta-text strong { display: block; font-size: 0.95rem; }
+    .quick-cta-btn .qcta-text span   { font-size: 0.78rem; opacity: 0.75; }
+
+    /* ── Availability ── */
+    .availability {
+      background: var(--pink-pale);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      margin-bottom: 20px;
+    }
+    .availability h4 { font-size: 0.9rem; color: var(--dark); margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+    .availability h4 i { color: var(--pink); }
+    .availability-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 7px 0;
+      border-bottom: 1px solid rgba(228,22,107,0.08);
+      font-size: 0.85rem;
+    }
+    .availability-row:last-child { border-bottom: none; }
+    .availability-row .day { color: var(--text-light); }
+    .availability-row .hours { color: var(--dark); font-weight: 500; }
+    .availability-row .closed { color: #999; font-style: italic; }
+
+    /* ── Form ── */
+    .contact-form-card {
+      background: white;
+      border-radius: var(--radius-lg);
+      padding: 44px 40px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+    .contact-form-card h3 { font-size: 1.5rem; color: var(--dark); margin-bottom: 6px; }
+    .contact-form-card p  { color: var(--text-light); font-size: 0.9rem; margin-bottom: 28px; }
+
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-group { display: flex; flex-direction: column; gap: 6px; }
+    .form-group.full { grid-column: 1 / -1; }
+    .form-group label { font-size: 0.85rem; font-weight: 600; color: var(--dark); }
+    .form-group label span { color: var(--pink); }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      padding: 13px 16px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-family: var(--font-main);
+      font-size: 0.9rem;
+      color: var(--text);
+      transition: var(--transition);
+      background: var(--off-white);
+      outline: none;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--pink);
+      background: white;
+      box-shadow: 0 0 0 3px rgba(228,22,107,0.08);
+    }
+    .form-group textarea { resize: vertical; min-height: 120px; }
+    .form-group select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23999' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; background-size: 18px; padding-right: 40px; }
+
+    .privacy-check {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.82rem;
+      color: var(--text-light);
+      margin-top: 8px;
+    }
+    .privacy-check input { width: 16px; height: 16px; margin-top: 1px; accent-color: var(--pink); }
+
+    .form-submit { margin-top: 20px; }
+    .form-submit .btn { width: 100%; justify-content: center; font-size: 1rem; padding: 16px; }
+
+    .form-success {
+      display: none;
+      background: #E8F5E9;
+      border: 1px solid #C8E6C9;
+      border-radius: var(--radius);
+      padding: 20px;
+      text-align: center;
+      color: #2E7D32;
+      margin-top: 16px;
+    }
+    .form-success i { font-size: 1.5rem; margin-bottom: 8px; display: block; }
+
+    /* ── Map placeholder ── */
+    .map-section { background: var(--off-white); }
+    .map-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+    .map-placeholder {
+      height: 300px;
+      background: linear-gradient(135deg, var(--pink-pale), var(--pink-light));
+      border-radius: var(--radius-lg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--border);
+      gap: 12px;
+    }
+    .map-placeholder i { font-size: 3rem; color: var(--pink); }
+    .map-placeholder p { color: var(--text-light); font-size: 0.9rem; }
+    .map-info h3 { font-size: 1.6rem; color: var(--dark); margin-bottom: 12px; }
+    .map-info p  { color: var(--text-light); line-height: 1.85; margin-bottom: 20px; }
+    .map-detail { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 0.9rem; }
+    .map-detail:last-child { border-bottom: none; }
+    .map-detail i { color: var(--pink); width: 16px; }
+
+    @media (max-width: 992px) {
+      .contact-grid { grid-template-columns: 1fr; }
+      .map-grid { grid-template-columns: 1fr; }
+      .form-grid { grid-template-columns: 1fr; }
+      .form-group.full { grid-column: 1; }
+    }
+    @media (max-width: 640px) {
+      .contact-form-card { padding: 28px 22px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <img src="img/logo.png" alt="Luciana Fleita">
+      <div class="nav-brand"><strong>Psicopeconalma</strong><span>Lic. Luciana Fleita</span></div>
+    </a>
+    <button class="hamburger"><span></span><span></span><span></span></button>
+    <ul class="nav-menu">
+      <li><a href="index.html">Inicio</a></li>
+      <li><a href="sobre-mi.html">Sobre mí</a></li>
+      <li><a href="servicios.html">Servicios</a></li>
+      <li><a href="cursos.html">Cursos</a></li>
+      <li><a href="integral-tips.html">Integral Tips</a></li>
+      <li><a href="testimonios.html">Testimonios</a></li>
+      <li><a href="contacto.html" class="nav-btn active">Agendar sesión</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <div class="container">
+    <div class="breadcrumb"><a href="index.html">Inicio</a><span>›</span><span>Contacto</span></div>
+    <span class="section-label">Hablemos</span>
+    <h1>Agendar Sesión</h1>
+    <p>Presencial en Andresito, Misiones · Virtual para todo el país · Atención a todas las edades</p>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<section>
+  <div class="container">
+    <div class="contact-grid">
+
+      <!-- Info column -->
+      <div class="reveal-left">
+        <span class="section-label">Estoy acá para vos</span>
+        <h2>¿Cómo querés<br>contactarme?</h2>
+        <p>Elegí la forma que más te resulte cómoda. Respondo rápido y con mucho gusto a cada consulta.</p>
+
+        <div class="contact-cards">
+          <div class="contact-card">
+            <div class="contact-card-icon green"><i class="fab fa-whatsapp"></i></div>
+            <div class="contact-card-text">
+              <strong>WhatsApp (más rápido)</strong>
+              <a href="https://wa.me/5493757503451" target="_blank">3757-503451</a>
+            </div>
+          </div>
+          <div class="contact-card">
+            <div class="contact-card-icon"><i class="fas fa-phone"></i></div>
+            <div class="contact-card-text">
+              <strong>Llamada telefónica</strong>
+              <span>3757-503451</span>
+            </div>
+          </div>
+          <div class="contact-card">
+            <div class="contact-card-icon blue"><i class="fab fa-instagram"></i></div>
+            <div class="contact-card-text">
+              <strong>Instagram</strong>
+              <a href="https://www.instagram.com/psicope.conalma/" target="_blank">@psicope.conalma</a>
+            </div>
+          </div>
+          <div class="contact-card">
+            <div class="contact-card-icon"><i class="fas fa-map-marker-alt"></i></div>
+            <div class="contact-card-text">
+              <strong>Consultorio presencial</strong>
+              <span>Andresito, Misiones, Argentina</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Availability -->
+        <div class="availability">
+          <h4><i class="fas fa-clock"></i>Horarios de atención</h4>
+          <div class="availability-row"><span class="day">Lunes a Viernes</span><span class="hours">8:00 – 18:00</span></div>
+          <div class="availability-row"><span class="day">Sábados</span><span class="hours">9:00 – 13:00</span></div>
+          <div class="availability-row"><span class="day">Domingos</span><span class="closed">No disponible</span></div>
+        </div>
+
+        <!-- Quick CTA -->
+        <div class="quick-ctás">
+          <a href="https://wa.me/5493757503451?text=Hola%20Luciana!%20Me%20gustar%C3%ADa%20agendar%20una%20sesi%C3%B3n" target="_blank" class="quick-cta-btn wa">
+            <i class="fab fa-whatsapp qcta-icon"></i>
+            <div class="qcta-text">
+              <strong>Escribir por WhatsApp</strong>
+              <span>Respuesta rápida – Lunes a Sábado</span>
+            </div>
+            <i class="fas fa-arrow-right" style="margin-left:auto;"></i>
+          </a>
+          <a href="https://www.instagram.com/psicope.conalma/" target="_blank" class="quick-cta-btn ig">
+            <i class="fab fa-instagram qcta-icon" style="color:#E1306C;"></i>
+            <div class="qcta-text">
+              <strong>Seguir en Instagram</strong>
+              <span>@psicope.conalma – Contenido diario</span>
+            </div>
+            <i class="fas fa-arrow-right" style="margin-left:auto;color:var(--pink);"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- Form column -->
+      <div class="contact-form-card reveal-right">
+        <h3>Enviá tu consulta</h3>
+        <p>Completá el formulario y me pongo en contacto con vos en las próximas horas.</p>
+
+        <form id="contactForm" onsubmit="handleSubmit(event)">
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Nombre <span>*</span></label>
+              <input type="text" placeholder="Tu nombre" required>
+            </div>
+            <div class="form-group">
+              <label>Apellido <span>*</span></label>
+              <input type="text" placeholder="Tu apellido" required>
+            </div>
+            <div class="form-group">
+              <label>Teléfono / WhatsApp <span>*</span></label>
+              <input type="tel" placeholder="Ej: 3757-000000" required>
+            </div>
+            <div class="form-group">
+              <label>Email</label>
+              <input type="email" placeholder="tu@email.com">
+            </div>
+            <div class="form-group full">
+              <label>¿Qué servicio te interesa? <span>*</span></label>
+              <select required>
+                <option value="" disabled selected>Seleccioná una opción...</option>
+                <option>Diagnóstico y tratamiento psicopedagógico</option>
+                <option>Orientación vocacional</option>
+                <option>Estimulación temprana</option>
+                <option>Coaching ontológico</option>
+                <option>Psicopedagogía laboral</option>
+                <option>Asesoramiento a padres / docentes</option>
+                <option>Cursos online</option>
+                <option>Otro / consulta general</option>
+              </select>
+            </div>
+            <div class="form-group full">
+              <label>Modalidad preferida</label>
+              <select>
+                <option value="" disabled selected>Elegí la modalidad...</option>
+                <option>Presencial – Andresito, Misiones</option>
+                <option>Virtual (videollamada)</option>
+                <option>Sin preferencia</option>
+              </select>
+            </div>
+            <div class="form-group full">
+              <label>Contame tu consulta <span>*</span></label>
+              <textarea placeholder="Describí brevemente lo que estás buscando o por qué te comunica..." required></textarea>
+            </div>
+            <div class="form-group full">
+              <div class="privacy-check">
+                <input type="checkbox" required id="privacy">
+                <label for="privacy" style="font-weight:400;">Acepto el tratamiento de mis datos personales con fines de contacto. Mis datos no serán compartidos con terceros.</label>
+              </div>
+            </div>
+          </div>
+          <div class="form-submit">
+            <button type="submit" class="btn btn-primary"><i class="fas fa-paper-plane"></i>Enviar consulta</button>
+          </div>
+          <div class="form-success" id="formSuccess">
+            <i class="fas fa-check-circle"></i>
+            <strong>¡Mensaje enviado con éxito!</strong>
+            <p style="font-size:0.88rem;margin-top:6px;">Luciana se pondrá en contacto con vos en las próximas horas. También podés escribir directamente por WhatsApp para una respuesta más rápida.</p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MAP / LOCATION -->
+<section class="map-section">
+  <div class="container">
+    <div class="map-grid">
+      <div class="map-placeholder reveal-left">
+        <i class="fas fa-map-marker-alt"></i>
+        <p>Andresito, Misiones</p>
+        <a href="https://www.google.com/maps/search/Andresito+Misiones" target="_blank" class="btn btn-outline" style="font-size:0.85rem;padding:10px 22px;">Ver en Google Maps</a>
+      </div>
+      <div class="map-info reveal-right">
+        <span class="section-label">Dónde encontrarme</span>
+        <h3>Consultorio Psicopeconalma</h3>
+        <p>Atención presencial en Andresito, Misiones. También cuento con atención virtual para todo el país y el exterior.</p>
+        <div class="map-detail"><i class="fas fa-map-marker-alt"></i>Andresito, Misiones, Argentina</div>
+        <div class="map-detail"><i class="fas fa-phone"></i>3757-503451</div>
+        <div class="map-detail"><i class="fas fa-clock"></i>Lun–Vie 8:00–18:00 · Sáb 9:00–13:00</div>
+        <div class="map-detail"><i class="fas fa-laptop"></i>Consultas virtuales disponibles para todo el país</div>
+        <a href="https://wa.me/5493757503451?text=Hola%20Luciana!%20Quiero%20consultar%20sobre%20los%20turnos" target="_blank" class="btn btn-primary" style="margin-top:20px;">
+          <i class="fab fa-whatsapp"></i>Consultar disponibilidad
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-simple">
+      <div class="footer-logo-row">
+        <img src="img/logo.png" alt="Psicopeconalma">
+        <strong>Psicopeconalma</strong>
+      </div>
+      <p class="footer-tagline">Lic. Luciana Fleita · Psicopedagoga Integral · Andresito, Misiones</p>
+      <nav class="footer-nav-links">
+        <a href="index.html">Inicio</a>
+        <a href="sobre-mi.html">Sobre mí</a>
+        <a href="servicios.html">Servicios</a>
+        <a href="cursos.html">Cursos</a>
+        <a href="integral-tips.html">Integral Tips</a>
+        <a href="testimonios.html">Testimonios</a>
+        <a href="contacto.html">Contacto</a>
+      </nav>
+      <div class="social-links">
+        <a href="https://www.instagram.com/psicope.conalma/" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="https://wa.me/5493757503451" target="_blank" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+      </div>
+      <hr class="footer-divider">
+      <p class="footer-copy">Psicopeconalma · 2026</p>
+    </div>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/5493757503451" target="_blank"><i class="fab fa-whatsapp"></i></a>
+<script src="js/main.js"></script>
+<script>
+  function handleSubmit(e) {
+    e.preventDefault();
+    const success = document.getElementById('formSuccess');
+    success.style.display = 'block';
+    e.target.querySelectorAll('input,select,textarea,button[type="submit"]').forEach(el => el.disabled = true);
+    success.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+</script>
+</body>
+</html>

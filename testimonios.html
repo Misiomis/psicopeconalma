@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Testimonios – Psicopeconalma | Lic. Luciana Fleita</title>
+  <meta name="description" content="Lee los testimonios reales de personas que transformaron su vida con Lic. Luciana Fleita, psicopedagoga integral.">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    /* ===============================================
+       GOLD EFFECT TESTIMONIOS
+       =============================================== */
+
+    /* floating gold particles background */
+    .testi-hero {
+      background: var(--dark);
+      padding-top: 120px;
+      padding-bottom: 80px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .testi-hero .particles {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .particle {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--gold-light), transparent);
+      animation: floatParticle var(--dur, 8s) var(--delay, 0s) ease-in-out infinite alternate;
+      opacity: 0.25;
+    }
+    @keyframes floatParticle {
+      from { transform: translate(0, 0) scale(1); }
+      to   { transform: translate(var(--tx, 20px), var(--ty, -30px)) scale(1.3); }
+    }
+    .testi-hero .breadcrumb { color: rgba(255,255,255,0.4); }
+    .testi-hero .breadcrumb a { color: var(--gold-light); }
+    .testi-hero .section-label { color: var(--gold-light); }
+    .testi-hero h1 { color: white; }
+    .testi-hero .divider { background: linear-gradient(90deg, var(--gold), var(--gold-light)); margin: 16px auto; }
+    .testi-hero p { color: rgba(255,255,255,0.65); }
+
+    /* Big quote hero */
+    .hero-quote-box {
+      max-width: 680px;
+      margin: 40px auto 0;
+      background: rgba(201,168,76,0.08);
+      border: 1px solid rgba(201,168,76,0.25);
+      border-radius: var(--radius-lg);
+      padding: 36px 44px;
+      position: relative;
+    }
+    .hero-quote-box::before {
+      content: '\201C';
+      position: absolute;
+      top: -20px; left: 24px;
+      font-family: var(--font-head);
+      font-size: 8rem;
+      color: rgba(201,168,76,0.2);
+      line-height: 1;
+      pointer-events: none;
+    }
+    .hero-quote-box blockquote {
+      font-family: var(--font-script);
+      font-size: 1.5rem;
+      color: rgba(255,255,255,0.88);
+      line-height: 1.6;
+      position: relative;
+      z-index: 1;
+    }
+    .hero-quote-author {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 20px;
+    }
+    .hero-quote-author .avatar-ring {
+      width: 50px; height: 50px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      padding: 2px;
+    }
+    .hero-quote-author .avatar-ring .inner {
+      width: 100%; height: 100%;
+      border-radius: 50%;
+      background: var(--dark-2);
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-head);
+      font-size: 1.1rem;
+      color: var(--gold-light);
+    }
+    .hero-quote-author div { text-align: left; }
+    .hero-quote-author strong { color: white; display: block; font-size: 0.9rem; }
+    .hero-quote-author span  { color: rgba(255,255,255,0.45); font-size: 0.78rem; }
+
+    /* ── Grid of testimonials ── */
+    .testimonials-section {
+      background: linear-gradient(180deg, var(--dark) 0%, var(--dark-2) 100%);
+      padding: 80px 0 100px;
+    }
+
+    .testi-filter-bar {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 52px;
+    }
+    .filter-btn {
+      padding: 9px 22px;
+      border-radius: 50px;
+      border: 1px solid rgba(201,168,76,0.3);
+      background: transparent;
+      color: rgba(255,255,255,0.6);
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .filter-btn:hover, .filter-btn.active {
+      background: rgba(201,168,76,0.15);
+      border-color: rgba(201,168,76,0.6);
+      color: var(--gold-light);
+    }
+
+    .testi-masonry {
+      columns: 3;
+      column-gap: 24px;
+    }
+    .testi-card {
+      break-inside: avoid;
+      margin-bottom: 24px;
+      position: relative;
+      border-radius: var(--radius);
+      padding: 32px 28px;
+      background: rgba(255,255,255,0.03);
+      transition: var(--transition);
+      overflow: hidden;
+    }
+    /* Animated golden border */
+    .testi-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: var(--radius);
+      padding: 1.5px;
+      background: linear-gradient(
+        135deg,
+        rgba(201,168,76,0.8) 0%,
+        rgba(240,208,112,0.4) 25%,
+        rgba(201,168,76,0.1) 50%,
+        rgba(240,208,112,0.5) 75%,
+        rgba(201,168,76,0.8) 100%
+      );
+      background-size: 300% 300%;
+      animation: goldBorderFlow 4s ease infinite;
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+    @keyframes goldBorderFlow {
+      0%   { background-position: 0% 0%; }
+      50%  { background-position: 100% 100%; }
+      100% { background-position: 0% 0%; }
+    }
+    .testi-card:hover {
+      background: rgba(255,255,255,0.07);
+      transform: translateY(-5px);
+    }
+    .testi-card:hover::before {
+      background: linear-gradient(
+        135deg,
+        var(--gold) 0%,
+        var(--gold-light) 30%,
+        rgba(255,245,100,0.9) 50%,
+        var(--gold-light) 70%,
+        var(--gold) 100%
+      );
+      background-size: 300% 300%;
+    }
+
+    /* Gold shimmer overlay on hover */
+    .testi-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: var(--radius);
+      background: linear-gradient(135deg, transparent 40%, rgba(201,168,76,0.04) 60%, transparent 80%);
+      background-size: 200% 200%;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+    .testi-card:hover::after { opacity: 1; animation: shimmerSweep 1.5s ease infinite; }
+    @keyframes shimmerSweep {
+      0%   { background-position: 200% 200%; }
+      100% { background-position: -200% -200%; }
+    }
+
+    .testi-card .stars {
+      display: flex;
+      gap: 3px;
+      margin-bottom: 14px;
+    }
+    .testi-card .stars i { color: var(--gold-light); font-size: 0.85rem; }
+    .testi-card .testi-cat {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: rgba(201,168,76,0.7);
+      margin-bottom: 14px;
+      border: 1px solid rgba(201,168,76,0.25);
+      padding: 3px 10px;
+      border-radius: 50px;
+    }
+    .testi-text {
+      font-size: 0.93rem;
+      color: rgba(255,255,255,0.78);
+      line-height: 1.85;
+      font-style: italic;
+      margin-bottom: 22px;
+    }
+    .testi-bottom {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(201,168,76,0.12);
+    }
+    .testi-avatar-gold {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-head);
+      font-size: 1rem;
+      font-weight: 700;
+      color: #3a2800;
+      flex-shrink: 0;
+      box-shadow: 0 0 0 2px rgba(201,168,76,0.35);
+    }
+    .testi-name strong { color: white; font-size: 0.9rem; display: block; }
+    .testi-name span   { color: rgba(255,255,255,0.4); font-size: 0.78rem; }
+
+    /* Gold divider for section */
+    .gold-divider {
+      width: 80px; height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      margin: 0 auto 40px;
+    }
+
+    /* ── Stats strip ── */
+    .testi-stats {
+      background: rgba(201,168,76,0.06);
+      border-top: 1px solid rgba(201,168,76,0.15);
+      border-bottom: 1px solid rgba(201,168,76,0.15);
+      padding: 40px 0;
+    }
+    .testi-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .testi-stat {
+      text-align: center;
+    }
+    .testi-stat .num {
+      font-family: var(--font-head);
+      font-size: 3rem;
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1;
+    }
+    .testi-stat .label {
+      color: rgba(255,255,255,0.5);
+      font-size: 0.85rem;
+      margin-top: 6px;
+    }
+
+    /* ── CTA ── */
+    .testi-cta-section {
+      background: var(--dark);
+      padding: 72px 0;
+      text-align: center;
+      border-top: 1px solid rgba(201,168,76,0.15);
+    }
+    .testi-cta-section h2 { color: white; font-size: 2rem; margin-bottom: 12px; }
+    .testi-cta-section p  { color: rgba(255,255,255,0.6); margin-bottom: 32px; }
+
+    @media (max-width: 992px) { .testi-masonry { columns: 2; } }
+    @media (max-width: 640px) {
+      .testi-masonry { columns: 1; }
+      .testi-stats-grid { grid-template-columns: 1fr; }
+      .hero-quote-box { padding: 24px 22px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar" style="background:rgba(28,16,40,0.95);border-bottom:1px solid rgba(201,168,76,0.15);">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <img src="img/logo.png" alt="Luciana Fleita">
+      <div class="nav-brand">
+        <strong style="color:var(--gold-light);">Psicopeconalma</strong>
+        <span style="color:rgba(255,255,255,0.4);">Lic. Luciana Fleita</span>
+      </div>
+    </a>
+    <button class="hamburger"><span style="background:var(--gold-light);"></span><span style="background:var(--gold-light);"></span><span style="background:var(--gold-light);"></span></button>
+    <ul class="nav-menu" style="background:var(--dark);">
+      <li><a href="index.html" style="color:rgba(255,255,255,0.7);">Inicio</a></li>
+      <li><a href="sobre-mi.html" style="color:rgba(255,255,255,0.7);">Sobre mí</a></li>
+      <li><a href="servicios.html" style="color:rgba(255,255,255,0.7);">Servicios</a></li>
+      <li><a href="cursos.html" style="color:rgba(255,255,255,0.7);">Cursos</a></li>
+      <li><a href="integral-tips.html" style="color:rgba(255,255,255,0.7);">Integral Tips</a></li>
+      <li><a href="testimonios.html" style="color:var(--gold-light);">Testimonios</a></li>
+      <li><a href="contacto.html" class="nav-btn" style="background:var(--gold);color:#3a2800;">Agendar sesión</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="testi-hero">
+  <div class="particles" aria-hidden="true">
+    <div class="particle" style="width:80px;height:80px;top:10%;left:5%;--dur:9s;--delay:0s;--tx:30px;--ty:-20px;"></div>
+    <div class="particle" style="width:40px;height:40px;top:60%;left:12%;--dur:7s;--delay:1s;--tx:-20px;--ty:30px;"></div>
+    <div class="particle" style="width:120px;height:120px;top:20%;right:8%;--dur:11s;--delay:2s;--tx:-40px;--ty:20px;"></div>
+    <div class="particle" style="width:60px;height:60px;top:70%;right:15%;--dur:8s;--delay:0.5s;--tx:25px;--ty:-35px;"></div>
+    <div class="particle" style="width:30px;height:30px;top:40%;left:45%;--dur:6s;--delay:3s;--tx:-15px;--ty:-25px;"></div>
+    <div class="particle" style="width:90px;height:90px;bottom:15%;left:35%;--dur:10s;--delay:1.5s;--tx:20px;--ty:20px;"></div>
+  </div>
+  <div class="container" style="position:relative;z-index:1;">
+    <div class="breadcrumb">
+      <a href="index.html">Inicio</a><span style="color:rgba(255,255,255,0.25);">›</span><span>Testimonios</span>
+    </div>
+    <span class="section-label" style="font-size:1.6rem;">Lo que dicen de mí</span>
+    <h1 style="color:white;font-size:clamp(2.2rem,5vw,3.5rem);">Testimonios</h1>
+    <div class="divider"></div>
+    <p style="color:rgba(255,255,255,0.55);max-width:500px;margin:0 auto 0;">Palabras reales de personas que transitaron su proceso con Luciana</p>
+
+    <div class="hero-quote-box">
+      <blockquote>"Sin poder dejar de agradecer a ella Lu...!! Nuestra mano derecha en tips, paciencia, cariño y una pasión tan grande por su profesión que se siente y se ven los resultados...!!"</blockquote>
+      <div class="hero-quote-author">
+        <div class="avatar-ring"><div class="inner">G</div></div>
+        <div>
+          <strong>Gabriela Z.</strong>
+          <span>Mamá de Noah · Paciente</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- STATS STRIP -->
+<div class="testi-stats">
+  <div class="container">
+    <div class="testi-stats-grid">
+      <div class="testi-stat reveal delay-1">
+        <div class="num"><span data-target="500" data-suffix="+">0+</span></div>
+        <div class="label">Personas acompañadas</div>
+      </div>
+      <div class="testi-stat reveal delay-2">
+        <div class="num"><span data-target="15" data-suffix="+">0+</span></div>
+        <div class="label">Años de trayectoria</div>
+      </div>
+      <div class="testi-stat reveal delay-3">
+        <div class="num">5 <i class="fas fa-star" style="font-size:1.8rem;color:var(--gold-light);"></i></div>
+        <div class="label">Valoración promedio</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TESTIMONIALS GRID -->
+<section class="testimonials-section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label" style="color:var(--gold-light);">Voces reales</span>
+      <h2 class="section-title" style="color:white;">Experiencias que inspiran</h2>
+      <div class="gold-divider"></div>
+    </div>
+
+    <div class="testi-filter-bar">
+      <button class="filter-btn active">Todos</button>
+      <button class="filter-btn">Sesiones individuales</button>
+      <button class="filter-btn">Cursos</button>
+      <button class="filter-btn">Familias</button>
+      <button class="filter-btn">Psicop. laboral</button>
+    </div>
+
+    <div class="testi-masonry">
+
+      <!-- Card 1 -->
+      <div class="testi-card reveal">
+        <div class="stars">
+          <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+          <i class="fas fa-star"></i><i class="fas fa-star"></i>
+        </div>
+        <span class="testi-cat">Sesiones individuales</span>
+        <p class="testi-text">"Sin poder dejar de agradecer a ella Lu...!! Nuestra mano derecha en tips, paciencia, cariño y una pasión tan grande por su profesión que se siente y se ven los resultados...!! Gracias gracias gracias. PD: no tenía fotito con Noah, soy bien colgado con las fotos."</p>
+        <div class="testi-bottom">
+          <div class="testi-avatar-gold">G</div>
+          <div class="testi-name">
+            <strong>Gabriela Z.</strong>
+            <span>Mamá de Noah</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="testi-card reveal delay-1">
+        <div class="stars">
+          <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+          <i class="fas fa-star"></i><i class="fas fa-star"></i>
+        </div>
+        <span class="testi-cat">Cursos</span>
+        <p class="testi-text">"El curso de Claves del Bienestar me cambió la vida. Empecé a ver mis patrones con claridad y hoy tomo decisiones desde un lugar completamente diferente. Luciana tiene un don especial para hacer que el proceso sea genuino."</p>
+        <div class="testi-bottom">
+          <div class="testi-avatar-gold">M</div>
+          <div class="testi-name">
+            <strong>María L.</strong>
+            <span>Nivel I – Claves del Bienestar</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="testi-card reveal delay-2">
+        <div class="stars">
+          <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+          <i class="fas fa-star"></i><i class="fas fa-star"></i>
+        </div>
+        <span class="testi-cat">Orientación vocacional</span>
+        <p class="testi-text">"Llegué sin saber qué quería estudiar y con un montón de miedos. Luciana me acompañó en el proceso de orientación vocacional y salí con claridad y confianza. Hoy estoy estudiando lo que amo."</p>
+        <div class="testi-bottom">
+          <div class="testi-avatar-gold">J</div>
+          <div class="testi-name">
+            <strong>Joaquín P.</strong>
+            <span>Orientación vocacional</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="testi-card reveal">
+        <div class="stars">
+          <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+          <i class="fas fa-star"></i><i class="fas fa-star"></i>
+        </div>
+        <span class="testi-cat">Familias</span>
+        <p class="testi-text">"La atención de Luciana con mi hijo fue increíble. No solo trabajó con él sino también con nosotros como familia. Aprendimos a acompañarlo de una manera que nunca imaginamos. Los resultados fueron visibles muy rápido."</p>
+        <div class="testi-bottom">
+          <div class="testi-avatar-gold">S</div>
+          <div class="testi-name">
+            <strong>Silvina R.</strong>
+            <span>Mamá de Tomás, 8 años</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 5 -->
+      <div class="testi-card reveal delay-1">
+        <div class="stars">
+          <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+          <i class="fas fa-star"></i><i class="fas fa-star"></i>
+        </div>
+        <span class="testi-cat">Coaching</span>
+        <p class="testi-text">"Las sesiones de coaching con Luciana fueron un antes y un después. Me ayudó a identificar qué me frenaba y a construir una rutina con sentido. Hoy me levanto con energía y propósito."</p>
+        <div class="testi-bottom">
+          <div class="testi-avatar-gold">V</div>
+          <div class="testi-name">
+            <strong>Valentina C.</strong>
+            <span>Coaching ontológico</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 6 -->
+      <div class="testi-card reveal delay-2">
+        <div class="stars">
+          <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+          <i class="fas fa-star"></i><i class="fas fa-star"></i>
+        </div>
+        <span class="testi-cat">Cursos</span>
+        <p class="testi-text">"El Nivel II fue una experiencia transformadora. El sistema de organización que aprendí todavía lo uso cada día. Luciana acompaña con mucha cercanía y profesionalismo. ¡Recomiendo ambos niveles!"</p>
+        <div class="testi-bottom">
+          <div class="testi-avatar-gold">C</div>
+          <div class="testi-name">
+            <strong>Carolina M.</strong>
+            <span>Niveles I y II</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 7 -->
+      <div class="testi-card reveal">
+        <div class="stars">
+          <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+          <i class="fas fa-star"></i><i class="fas fa-star"></i>
+        </div>
+        <span class="testi-cat">Psicop. laboral</span>
+        <p class="testi-text">"Contratamos a Luciana para un proceso de selección en nuestra empresa y fue excelente. Su profesionalismo y la calidad de sus evaluaciones nos permitieron elegir al candidato ideal. Muy recomendable."</p>
+        <div class="testi-bottom">
+          <div class="testi-avatar-gold">R</div>
+          <div class="testi-name">
+            <strong>Ricardo A.</strong>
+            <span>Director de RRHH</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 8 -->
+      <div class="testi-card reveal delay-1">
+        <div class="stars">
+          <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+          <i class="fas fa-star"></i><i class="fas fa-star"></i>
+        </div>
+        <span class="testi-cat">Estimulación temprana</span>
+        <p class="testi-text">"Empezamos con estimulación temprana cuando Sofía tenía 2 años. Luciana nos enseñó a leer a nuestra hija, a acompañar sus tiempos y a disfrutar cada etapa. Hoy tiene 5 y es una nena con mucha seguridad."</p>
+        <div class="testi-bottom">
+          <div class="testi-avatar-gold">A</div>
+          <div class="testi-name">
+            <strong>Andrea F.</strong>
+            <span>Mamá de Sofía</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 9 -->
+      <div class="testi-card reveal delay-2">
+        <div class="stars">
+          <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+          <i class="fas fa-star"></i><i class="fas fa-star"></i>
+        </div>
+        <span class="testi-cat">Cursos</span>
+        <p class="testi-text">"El curso de Inclusión PPI-DUA fue lo mejor que pude hacer para mi práctica docente. Salí con herramientas reales y listas para implementar. Luciana tiene una claridad increíble para enseñar."</p>
+        <div class="testi-bottom">
+          <div class="testi-avatar-gold">P</div>
+          <div class="testi-name">
+            <strong>Patricia G.</strong>
+            <span>Docente de primaria</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="testi-cta-section">
+  <div class="container">
+    <span style="font-family:var(--font-script);font-size:1.5rem;color:var(--gold-light);">¿Querés ser la próxima historia de transformación?</span>
+    <h2>Comenzá hoy</h2>
+    <p>Agendá una consulta y descubrí cómo puede ser tu proceso con Luciana.</p>
+    <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;">
+      <a href="contacto.html" class="btn btn-gold"><i class="fas fa-calendar-check"></i>Agendar sesión</a>
+      <a href="https://wa.me/5493757503451" target="_blank" class="btn" style="background:rgba(255,255,255,0.1);color:white;border:1px solid rgba(255,255,255,0.2);">
+        <i class="fab fa-whatsapp"></i>Escribir por WhatsApp
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer style="background:#100818;">
+  <div class="container">
+    <div class="footer-simple">
+      <div class="footer-logo-row">
+        <img src="img/logo.png" alt="Psicopeconalma">
+        <strong>Psicopeconalma</strong>
+      </div>
+      <p class="footer-tagline">Lic. Luciana Fleita · Psicopedagoga Integral · Andresito, Misiones</p>
+      <nav class="footer-nav-links">
+        <a href="index.html">Inicio</a>
+        <a href="sobre-mi.html">Sobre mí</a>
+        <a href="servicios.html">Servicios</a>
+        <a href="cursos.html">Cursos</a>
+        <a href="integral-tips.html">Integral Tips</a>
+        <a href="testimonios.html">Testimonios</a>
+        <a href="contacto.html">Contacto</a>
+      </nav>
+      <div class="social-links">
+        <a href="https://www.instagram.com/psicope.conalma/" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="https://wa.me/5493757503451" target="_blank" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+      </div>
+      <hr class="footer-divider">
+      <p class="footer-copy">Psicopeconalma · 2026</p>
+    </div>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/5493757503451" target="_blank"><i class="fab fa-whatsapp"></i></a>
+<script src="js/main.js"></script>
+</body>
+</html>

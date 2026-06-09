@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cursos Online – Psicopeconalma | Lic. Luciana Fleita</title>
+  <meta name="description" content="Cursos online: Claves del bienestar, Vida organizada, Orientación vocacional e Inclusión PPI-DUA. Transformá tu vida desde donde estés.">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    /* ── Course cards big ── */
+    .courses-section { background: var(--off-white); }
+    .course-big-card {
+      background: white;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      margin-bottom: 48px;
+      transition: var(--transition);
+      box-shadow: var(--shadow-sm);
+    }
+    .course-big-card:hover { box-shadow: var(--shadow); }
+
+    .course-big-header {
+      padding: 44px 48px 36px;
+      background: linear-gradient(135deg, var(--pink-pale) 0%, var(--pink-light) 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    .course-big-header::before {
+      content: '';
+      position: absolute;
+      top: -60px; right: -60px;
+      width: 220px; height: 220px;
+      background: radial-gradient(circle, rgba(228,22,107,0.12) 0%, transparent 70%);
+    }
+    .course-big-header.gold-header {
+      background: linear-gradient(135deg, #fff8e7 0%, #fdefc5 100%);
+    }
+    .course-big-header.dark-header {
+      background: linear-gradient(135deg, var(--dark) 0%, var(--dark-2) 100%);
+    }
+    .course-header-inner {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 24px;
+      align-items: start;
+      position: relative;
+      z-index: 1;
+    }
+    .course-level-badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--pink);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .course-level-badge.gold { color: #8a6200; }
+    .course-level-badge.white { color: rgba(255,255,255,0.7); }
+    .course-big-header h2 { font-size: 2rem; color: var(--dark); }
+    .course-big-header.dark-header h2 { color: white; }
+    .course-big-header p { color: var(--text-light); margin-top: 10px; line-height: 1.7; }
+    .course-big-header.dark-header p { color: rgba(255,255,255,0.7); }
+
+    .course-price-box {
+      background: white;
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+      min-width: 160px;
+    }
+    .course-price-box .price-label { font-size: 0.75rem; color: var(--text-light); margin-bottom: 4px; }
+    .course-price-box .price { font-family: var(--font-head); font-size: 1.8rem; color: var(--pink); font-weight: 700; }
+    .course-price-box .price.gold { color: var(--gold); }
+    .course-price-box .price-sub { font-size: 0.75rem; color: var(--text-light); margin-top: 4px; }
+
+    .course-big-body {
+      padding: 36px 48px 44px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+    }
+
+    .modules-title {
+      font-family: var(--font-head);
+      font-size: 1.1rem;
+      color: var(--dark);
+      margin-bottom: 18px;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .modules-title i { color: var(--pink); }
+
+    .module-list { display: flex; flex-direction: column; gap: 10px; }
+    .module-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 16px;
+      background: var(--pink-pale);
+      border-radius: var(--radius-sm);
+      border-left: 3px solid var(--pink);
+      font-size: 0.9rem;
+      color: var(--text);
+      transition: var(--transition);
+    }
+    .module-item:hover { background: var(--pink-light); }
+    .module-item.gold-item {
+      background: var(--gold-pale);
+      border-left-color: var(--gold);
+    }
+    .module-item.gold-item:hover { background: #fdefc5; }
+    .module-item.dark-item {
+      background: rgba(228,22,107,0.06);
+      border-left-color: var(--pink-soft);
+    }
+    .module-item i { color: var(--pink); margin-top: 1px; flex-shrink: 0; }
+    .module-item.gold-item i { color: var(--gold); }
+    .module-item.dark-item i { color: var(--pink-soft); }
+
+    .course-info-col h4 {
+      font-family: var(--font-head);
+      font-size: 1.1rem;
+      color: var(--dark);
+      margin-bottom: 16px;
+    }
+    .info-pill-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 24px; }
+    .info-pill {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--off-white);
+      border: 1px solid var(--border);
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      color: var(--text);
+    }
+    .info-pill i { color: var(--pink); width: 16px; text-align: center; }
+
+    .course-note {
+      background: var(--pink-pale);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px 18px;
+      font-size: 0.85rem;
+      color: var(--text-light);
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .course-note i { color: var(--pink); margin-top: 1px; }
+    .course-note.gold-note { background: var(--gold-pale); border-color: rgba(201,168,76,0.3); }
+    .course-note.gold-note i { color: var(--gold); }
+
+    /* ── Inclusion course ── */
+    .course-big-header.green-header {
+      background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+    }
+    .module-item.green-item { background: #e8f5e9; border-left-color: #43a047; }
+    .module-item.green-item i { color: #43a047; }
+    .course-level-badge.green { color: #2e7d32; }
+    .course-price-box .price.green { color: #2e7d32; }
+
+    /* ── FAQ ── */
+    .faq-section { background: var(--white); }
+    .faq-list { max-width: 760px; margin: 0 auto; }
+    .faq-item {
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      margin-bottom: 12px;
+      overflow: hidden;
+      transition: var(--transition);
+    }
+    .faq-item.open { border-color: rgba(228,22,107,0.25); }
+    .faq-question {
+      padding: 18px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      background: white;
+      font-weight: 600;
+      color: var(--dark);
+      font-size: 0.95rem;
+      transition: var(--transition);
+    }
+    .faq-question:hover, .faq-item.open .faq-question { color: var(--pink); background: var(--pink-pale); }
+    .faq-question i { color: var(--pink); transition: var(--transition); }
+    .faq-item.open .faq-question i { transform: rotate(180deg); }
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease, padding 0.3s ease;
+      background: white;
+      padding: 0 22px;
+    }
+    .faq-item.open .faq-answer { max-height: 200px; padding: 0 22px 18px; }
+    .faq-answer p { color: var(--text-light); font-size: 0.9rem; line-height: 1.8; }
+
+    /* ── CTA ── */
+    .courses-cta {
+      background: linear-gradient(135deg, var(--pink), var(--pink-dark));
+      padding: 72px 0;
+      text-align: center;
+    }
+    .courses-cta h2 { color: white; font-size: 2.2rem; margin-bottom: 12px; }
+    .courses-cta p  { color: rgba(255,255,255,0.85); margin-bottom: 32px; font-size: 1.05rem; }
+
+    @media (max-width: 992px) {
+      .course-big-body { grid-template-columns: 1fr; }
+      .course-big-header, .course-big-body { padding: 28px 28px; }
+      .course-header-inner { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .course-big-header, .course-big-body { padding: 22px 20px; }
+      .course-big-header h2 { font-size: 1.6rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <img src="img/logo.png" alt="Luciana Fleita">
+      <div class="nav-brand"><strong>Psicopeconalma</strong><span>Lic. Luciana Fleita</span></div>
+    </a>
+    <button class="hamburger"><span></span><span></span><span></span></button>
+    <ul class="nav-menu">
+      <li><a href="index.html">Inicio</a></li>
+      <li><a href="sobre-mi.html">Sobre mí</a></li>
+      <li><a href="servicios.html">Servicios</a></li>
+      <li><a href="cursos.html" class="active">Cursos</a></li>
+      <li><a href="integral-tips.html">Integral Tips</a></li>
+      <li><a href="testimonios.html">Testimonios</a></li>
+      <li><a href="contacto.html" class="nav-btn">Agendar sesión</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <div class="container">
+    <div class="breadcrumb"><a href="index.html">Inicio</a><span>›</span><span>Cursos</span></div>
+    <span class="section-label">Formación online</span>
+    <h1>Mis Cursos</h1>
+    <p>Programas diseñados para un cambio real y duradero, desde donde estés, a tu ritmo.</p>
+  </div>
+</div>
+
+<!-- COURSES -->
+<section class="courses-section">
+  <div class="container">
+
+    <!-- Nivel I -->
+    <div class="course-big-card reveal">
+      <div class="course-big-header">
+        <div class="course-header-inner">
+          <div>
+            <div class="course-level-badge"><i class="fas fa-star"></i>Curso Online · Nivel I</div>
+            <h2>Claves del Bienestar</h2>
+            <p>Un primer paso profundo hacia el autoconocimiento y la transformación personal. Ideal para comenzar tu camino.</p>
+          </div>
+          <div class="course-price-box">
+            <div class="price-label">Inversión</div>
+            <div class="price">A consultar</div>
+            <div class="price-sub">Modalidad online</div>
+          </div>
+        </div>
+      </div>
+      <div class="course-big-body">
+        <div>
+          <p class="modules-title"><i class="fas fa-list-check"></i> Módulos del curso</p>
+          <div class="module-list">
+            <div class="module-item"><i class="fas fa-check"></i>Patrones limitantes – Reconocelos y transformalos</div>
+            <div class="module-item"><i class="fas fa-check"></i>Liderazgo personal – Ser protagonista de tu vida</div>
+            <div class="module-item"><i class="fas fa-check"></i>Autoestima – Construyendo desde adentro</div>
+            <div class="module-item"><i class="fas fa-check"></i>Dinámicas profundas – Herramientas vivenciales</div>
+            <div class="module-item"><i class="fas fa-check"></i>Seguimiento personalizado incluido</div>
+          </div>
+        </div>
+        <div class="course-info-col">
+          <h4>¿Qué incluye?</h4>
+          <div class="info-pill-list">
+            <div class="info-pill"><i class="fas fa-laptop"></i>Aula virtual intuitiva</div>
+            <div class="info-pill"><i class="fas fa-file-alt"></i>Materiales exclusivos descargables</div>
+            <div class="info-pill"><i class="fas fa-user-check"></i>Seguimiento personalizado</div>
+            <div class="info-pill"><i class="fas fa-clock"></i>Acceso a tu ritmo</div>
+            <div class="info-pill"><i class="fas fa-certificate"></i>Certificado de finalización</div>
+          </div>
+          <a href="https://wa.me/5493757503451?text=Hola%20Luciana!%20Me%20interesa%20el%20Curso%20Nivel%20I%20-%20Claves%20del%20Bienestar" target="_blank" class="btn btn-primary" style="width:100%;justify-content:center;">
+            <i class="fab fa-whatsapp"></i>Consultar e inscribirme
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Nivel II -->
+    <div class="course-big-card reveal">
+      <div class="course-big-header">
+        <div class="course-header-inner">
+          <div>
+            <div class="course-level-badge"><i class="fas fa-star"></i><i class="fas fa-star"></i>Curso Online · Nivel II</div>
+            <h2>Vida Organizada y con Sentido</h2>
+            <p>El segundo paso para construir una vida con propósito, hábitos poderosos y una organización que fluye.</p>
+          </div>
+          <div class="course-price-box">
+            <div class="price-label">Inversión</div>
+            <div class="price">A consultar</div>
+            <div class="price-sub">Requiere haber completado el Nivel I</div>
+          </div>
+        </div>
+      </div>
+      <div class="course-big-body">
+        <div>
+          <p class="modules-title"><i class="fas fa-list-check"></i> Módulos del curso</p>
+          <div class="module-list">
+            <div class="module-item"><i class="fas fa-check"></i>Planificá con propósito – Tu brújula interna</div>
+            <div class="module-item"><i class="fas fa-check"></i>Creando hábitos poderosos y sostenibles</div>
+            <div class="module-item"><i class="fas fa-check"></i>Vencé la procrastinación de raíz</div>
+            <div class="module-item"><i class="fas fa-check"></i>Sistema de organización personal</div>
+            <div class="module-item"><i class="fas fa-check"></i>Agenda de bienestar integral</div>
+          </div>
+        </div>
+        <div class="course-info-col">
+          <h4>¿Qué incluye?</h4>
+          <div class="course-note">
+            <i class="fas fa-info-circle"></i>
+            <span>Este curso es exclusivo para personas que hayan completado el Nivel I. Si aún no lo hiciste, podés comenzar por allí.</span>
+          </div>
+          <div class="info-pill-list">
+            <div class="info-pill"><i class="fas fa-laptop"></i>Aula virtual intuitiva</div>
+            <div class="info-pill"><i class="fas fa-file-alt"></i>Materiales exclusivos + Agenda</div>
+            <div class="info-pill"><i class="fas fa-user-check"></i>Seguimiento personalizado</div>
+            <div class="info-pill"><i class="fas fa-certificate"></i>Certificado de finalización</div>
+          </div>
+          <a href="https://wa.me/5493757503451?text=Hola%20Luciana!%20Me%20interesa%20el%20Curso%20Nivel%20II%20-%20Vida%20Organizada" target="_blank" class="btn btn-primary" style="width:100%;justify-content:center;">
+            <i class="fab fa-whatsapp"></i>Consultar e inscribirme
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Orientación Vocacional Bimodal -->
+    <div class="course-big-card reveal">
+      <div class="course-big-header gold-header">
+        <div class="course-header-inner">
+          <div>
+            <div class="course-level-badge gold"><i class="fas fa-compass"></i>Curso Bimodal</div>
+            <h2 style="color:var(--dark)">Orientación Vocacional</h2>
+            <p style="color:#6b5400;">¿Cómo sé si estoy en el camino correcto? Descubrí tu talento, tu pasión y el camino que te llena de vida.</p>
+          </div>
+          <div class="course-price-box">
+            <div class="price-label">Inversión</div>
+            <div class="price gold">A consultar</div>
+            <div class="price-sub">1 mes de duración</div>
+          </div>
+        </div>
+      </div>
+      <div class="course-big-body">
+        <div>
+          <p class="modules-title"><i class="fas fa-compass"></i> Contenido del programa</p>
+          <div class="module-list">
+            <div class="module-item gold-item"><i class="fas fa-check"></i>¿Cómo sé si estoy en el camino correcto?</div>
+            <div class="module-item gold-item"><i class="fas fa-check"></i>¿Qué carrera será mejor para mí?</div>
+            <div class="module-item gold-item"><i class="fas fa-check"></i>¿Cómo descubro mi talento y mi pasión?</div>
+            <div class="module-item gold-item"><i class="fas fa-check"></i>Tengo miedo a elegir mal – Lo trabajamos</div>
+            <div class="module-item gold-item"><i class="fas fa-check"></i>Construcción de proyecto de vida</div>
+          </div>
+        </div>
+        <div class="course-info-col">
+          <h4>Detalles del curso</h4>
+          <div class="info-pill-list">
+            <div class="info-pill"><i class="fas fa-calendar"></i>1 mes de duración</div>
+            <div class="info-pill"><i class="fas fa-laptop"></i>Modalidad bimodal (presencial + virtual)</div>
+            <div class="info-pill"><i class="fas fa-user-check"></i>Seguimiento personalizado intensivo</div>
+            <div class="info-pill"><i class="fas fa-users"></i>Individual o grupal</div>
+          </div>
+          <div class="course-note gold-note">
+            <i class="fas fa-star"></i>
+            <span>Especialmente diseñado para jóvenes que están eligiendo una carrera y adultos que desean reorientar su camino profesional.</span>
+          </div>
+          <a href="https://wa.me/5493757503451?text=Hola%20Luciana!%20Me%20interesa%20el%20curso%20de%20Orientaci%C3%B3n%20Vocacional" target="_blank" class="btn btn-gold" style="width:100%;justify-content:center;">
+            <i class="fab fa-whatsapp"></i>Consultar e inscribirme
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Inclusión PPI-DUA -->
+    <div class="course-big-card reveal">
+      <div class="course-big-header green-header">
+        <div class="course-header-inner">
+          <div>
+            <div class="course-level-badge green"><i class="fas fa-universal-access"></i>Curso Profesional</div>
+            <h2 style="color:#1b5e20">Inclusión: Del Discurso a la Práctica PPI-DUA</h2>
+            <p style="color:#2e7d32;">Ideal para docentes y directivos que buscan transformar sus prácticas hacia la educación inclusiva real.</p>
+          </div>
+          <div class="course-price-box">
+            <div class="price-label">Inversión</div>
+            <div class="price green">A consultar</div>
+            <div class="price-sub">Para educadores</div>
+          </div>
+        </div>
+      </div>
+      <div class="course-big-body">
+        <div>
+          <p class="modules-title" style="color:#2e7d32;"><i class="fas fa-chalkboard-teacher" style="color:#43a047;"></i> Contenido del curso</p>
+          <div class="module-list">
+            <div class="module-item green-item"><i class="fas fa-check"></i>Marco conceptual de inclusión educativa</div>
+            <div class="module-item green-item"><i class="fas fa-check"></i>Proyecto Pedagógico Individual (PPI)</div>
+            <div class="module-item green-item"><i class="fas fa-check"></i>Diseño Universal para el Aprendizaje (DUA)</div>
+            <div class="module-item green-item"><i class="fas fa-check"></i>Estrategias prácticas en el aula</div>
+            <div class="module-item green-item"><i class="fas fa-check"></i>Trabajo en equipo y con familias</div>
+          </div>
+        </div>
+        <div class="course-info-col">
+          <h4>¿A quién está dirigido?</h4>
+          <div class="info-pill-list">
+            <div class="info-pill"><i class="fas fa-chalkboard-teacher"></i>Docentes de todos los niveles</div>
+            <div class="info-pill"><i class="fas fa-user-tie"></i>Directivos y coordinadores</div>
+            <div class="info-pill"><i class="fas fa-school"></i>Equipos de orientación escolar</div>
+            <div class="info-pill"><i class="fas fa-certificate"></i>Certificado de participación</div>
+          </div>
+          <div class="course-note">
+            <i class="fas fa-info-circle"></i>
+            <span>Cupos limitados para garantizar un espacio de calidad. ¡Asegurá tu lugar!</span>
+          </div>
+          <a href="https://wa.me/5493757503451?text=Hola%20Luciana!%20Me%20interesa%20el%20curso%20de%20Inclusi%C3%B3n%20PPI-DUA" target="_blank" class="btn btn-primary" style="width:100%;justify-content:center;background:#43a047;">
+            <i class="fab fa-whatsapp"></i>Consultar e inscribirme
+          </a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq-section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label">Preguntas frecuentes</span>
+      <h2 class="section-title">¿Tenés dudas?</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item reveal">
+        <div class="faq-question">¿Los cursos son 100% online?<i class="fas fa-chevron-down"></i></div>
+        <div class="faq-answer"><p>La mayoría de los cursos son completamente online y podés acceder a tu ritmo. El de Orientación Vocacional tiene modalidad bimodal (presencial y virtual). Consultá por cada uno para más detalle.</p></div>
+      </div>
+      <div class="faq-item reveal delay-1">
+        <div class="faq-question">¿Necesito haber hecho el Nivel I para hacer el Nivel II?<i class="fas fa-chevron-down"></i></div>
+        <div class="faq-answer"><p>Sí, el Curso Nivel II está diseñado como continuación del Nivel I. Es importante haber transitado ese proceso previo para aprovechar al máximo el segundo nivel.</p></div>
+      </div>
+      <div class="faq-item reveal delay-2">
+        <div class="faq-question">¿Cómo me inscribo?<i class="fas fa-chevron-down"></i></div>
+        <div class="faq-answer"><p>El proceso es muy simple: escribís por WhatsApp al 3757-503451 indicando el curso de tu interés, y Luciana te guía con todos los pasos y detalles del pago.</p></div>
+      </div>
+      <div class="faq-item reveal delay-3">
+        <div class="faq-question">¿Los cursos tienen certificado?<i class="fas fa-chevron-down"></i></div>
+        <div class="faq-answer"><p>Sí, todos los cursos incluyen un certificado de finalización que acredita tu participación y aprendizaje.</p></div>
+      </div>
+      <div class="faq-item reveal delay-4">
+        <div class="faq-question">¿Puedo hacerlo si vivo fuera de Misiones?<i class="fas fa-chevron-down"></i></div>
+        <div class="faq-answer"><p>¡Por supuesto! Los cursos online están disponibles para toda Argentina y cualquier parte del mundo con conexión a internet.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="courses-cta">
+  <div class="container">
+    <span style="font-family:var(--font-script);font-size:1.5rem;color:rgba(255,255,255,0.8);">Tu proceso comienza acá</span>
+    <h2>¿Listo/a para empezar?</h2>
+    <p>Escribinos por WhatsApp y te contamos todo sobre el curso que más te resuena.</p>
+    <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;">
+      <a href="https://wa.me/5493757503451?text=Hola!%20Quiero%20saber%20sobre%20los%20cursos%20disponibles" target="_blank" class="btn btn-white"><i class="fab fa-whatsapp"></i>Consultar por WhatsApp</a>
+      <a href="contacto.html" class="btn" style="background:rgba(255,255,255,0.15);color:white;border:2px solid rgba(255,255,255,0.4);"><i class="fas fa-envelope"></i>Enviar consulta</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-simple">
+      <div class="footer-logo-row">
+        <img src="img/logo.png" alt="Psicopeconalma">
+        <strong>Psicopeconalma</strong>
+      </div>
+      <p class="footer-tagline">Lic. Luciana Fleita · Psicopedagoga Integral · Andresito, Misiones</p>
+      <nav class="footer-nav-links">
+        <a href="index.html">Inicio</a>
+        <a href="sobre-mi.html">Sobre mí</a>
+        <a href="servicios.html">Servicios</a>
+        <a href="cursos.html">Cursos</a>
+        <a href="integral-tips.html">Integral Tips</a>
+        <a href="testimonios.html">Testimonios</a>
+        <a href="contacto.html">Contacto</a>
+      </nav>
+      <div class="social-links">
+        <a href="https://www.instagram.com/psicope.conalma/" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="https://wa.me/5493757503451" target="_blank" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+      </div>
+      <hr class="footer-divider">
+      <p class="footer-copy">Psicopeconalma · 2026</p>
+    </div>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/5493757503451" target="_blank"><i class="fab fa-whatsapp"></i></a>
+<script src="js/main.js"></script>
+</body>
+</html>

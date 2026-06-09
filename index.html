@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Psicopeconalma – Lic. Luciana Fleita | Psicopedagoga Integral</title>
+  <meta name="description" content="Psicopedagogía integral, coaching ontológico, estimulación temprana y cursos online. Lic. Luciana Fleita – 15 años de trayectoria, Andresito Misiones.">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    /* ── Hero ── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      background: linear-gradient(135deg, #fff0f6 0%, #ffffff 45%, #fce4ec 100%);
+      padding-top: 90px;
+      overflow: hidden;
+      position: relative;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -120px; right: -120px;
+      width: 520px; height: 520px;
+      background: radial-gradient(circle, rgba(228,22,107,0.08) 0%, transparent 70%);
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -80px; left: -80px;
+      width: 380px; height: 380px;
+      background: radial-gradient(circle, rgba(228,22,107,0.06) 0%, transparent 70%);
+    }
+    .hero-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+    .hero-text .eyebrow {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.6rem;
+      color: var(--pink);
+      margin-bottom: 8px;
+      display: block;
+    }
+    .hero-text h1 {
+      font-size: clamp(2.4rem, 5vw, 3.6rem);
+      color: var(--dark);
+      line-height: 1.15;
+      margin-bottom: 16px;
+    }
+    .hero-text h1 span { color: var(--pink); }
+    .hero-tagline {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    .hero-tagline .tag {
+      background: var(--pink-light);
+      color: var(--pink);
+      padding: 5px 14px;
+      border-radius: 50px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+    }
+    .hero-text p {
+      font-size: 1.08rem;
+      color: var(--text-light);
+      line-height: 1.85;
+      max-width: 460px;
+      margin-bottom: 36px;
+    }
+    .hero-buttons {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .hero-trust {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 32px;
+      padding-top: 28px;
+      border-top: 1px solid var(--border);
+    }
+    .hero-trust .stars { color: #FFD700; font-size: 1rem; }
+    .hero-trust p { font-size: 0.85rem; color: var(--text-light); }
+    .hero-trust strong { color: var(--dark); }
+
+    /* Hero photo */
+    .hero-visual { display: flex; justify-content: center; align-items: center; }
+    .hero-img-frame {
+      position: relative;
+      width: 420px; height: 420px;
+    }
+    .hero-img-frame .ring-outer {
+      position: absolute; inset: 0;
+      border-radius: 50%;
+      background: conic-gradient(
+        var(--pink) 0deg,
+        var(--pink-soft) 90deg,
+        transparent 180deg,
+        var(--pink-light) 270deg,
+        var(--pink) 360deg
+      );
+      animation: spinRing 8s linear infinite;
+      padding: 4px;
+    }
+    .hero-img-frame .ring-outer::after {
+      content: '';
+      position: absolute; inset: 4px;
+      border-radius: 50%;
+      background: white;
+    }
+    @keyframes spinRing { to { transform: rotate(360deg); } }
+    .hero-img-frame .photo {
+      position: absolute;
+      inset: 14px;
+      border-radius: 50%;
+      overflow: hidden;
+      z-index: 2;
+      border: 4px solid white;
+      box-shadow: 0 12px 40px rgba(228,22,107,0.25);
+    }
+    .hero-img-frame .photo img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      object-position: top center;
+    }
+    .hero-badge {
+      position: absolute;
+      bottom: 22px; right: -10px;
+      z-index: 3;
+      background: white;
+      border-radius: 14px;
+      padding: 12px 18px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+      border: 1px solid var(--border);
+      text-align: center;
+    }
+    .hero-badge strong { display: block; font-size: 1.4rem; color: var(--pink); font-family: var(--font-head); }
+    .hero-badge span { font-size: 0.72rem; color: var(--text-light); }
+    .hero-badge2 {
+      position: absolute;
+      top: 30px; left: -20px;
+      z-index: 3;
+      background: var(--pink);
+      color: white;
+      border-radius: 14px;
+      padding: 10px 16px;
+      box-shadow: 0 8px 25px rgba(228,22,107,0.35);
+      font-size: 0.78rem;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+    .hero-badge2 i { font-size: 1.1rem; display: block; margin-bottom: 2px; }
+
+    /* ── Stats bar ── */
+    .stats-bar {
+      background: var(--dark);
+      padding: 36px 0;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+    .stat-item {
+      text-align: center;
+      padding: 16px;
+      border-right: 1px solid rgba(255,255,255,0.08);
+    }
+    .stat-item:last-child { border-right: none; }
+    .stat-num {
+      font-family: var(--font-head);
+      font-size: 2.4rem;
+      color: var(--pink-soft);
+      font-weight: 700;
+      line-height: 1;
+    }
+    .stat-label { font-size: 0.82rem; color: rgba(255,255,255,0.55); margin-top: 4px; }
+
+    /* ── About snippet ── */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 72px;
+      align-items: center;
+    }
+    .about-img-wrapper {
+      position: relative;
+    }
+    .about-img-wrapper img {
+      width: 100%;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+    }
+    .about-img-wrapper .float-card {
+      position: absolute;
+      bottom: -20px; right: -20px;
+      background: var(--pink);
+      color: white;
+      padding: 18px 22px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .about-img-wrapper .float-card strong { display: block; font-size: 1.1rem; font-family: var(--font-head); }
+    .about-img-wrapper .float-card span  { font-size: 0.8rem; opacity: 0.85; }
+    .about-credentials { display: flex; flex-direction: column; gap: 12px; margin: 28px 0; }
+    .cred-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 13px 18px;
+      background: var(--pink-pale);
+      border-radius: var(--radius-sm);
+      border-left: 3px solid var(--pink);
+    }
+    .cred-item i { color: var(--pink); font-size: 1rem; min-width: 18px; }
+    .cred-item span { font-size: 0.9rem; color: var(--text); font-weight: 500; }
+
+    /* ── Services overview ── */
+    .services-section { background: var(--off-white); }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .service-card {
+      background: white;
+      border-radius: var(--radius);
+      padding: 36px 28px;
+      text-align: center;
+      border: 1px solid var(--border);
+      transition: var(--transition);
+      cursor: default;
+    }
+    .service-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow);
+      border-color: rgba(228,22,107,0.25);
+    }
+    .service-icon {
+      width: 68px; height: 68px;
+      background: linear-gradient(135deg, var(--pink-light), var(--pink-pale));
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 20px;
+      font-size: 1.7rem;
+      color: var(--pink);
+      transition: var(--transition);
+    }
+    .service-card:hover .service-icon {
+      background: var(--pink);
+      color: white;
+    }
+    .service-card h3 { font-size: 1.1rem; color: var(--dark); margin-bottom: 10px; }
+    .service-card p  { font-size: 0.88rem; color: var(--text-light); line-height: 1.7; }
+
+    /* ── Course teasers ── */
+    .courses-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+    .course-card {
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: white;
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+    }
+    .course-card:hover { transform: translateY(-6px); box-shadow: var(--shadow); }
+    .course-top {
+      padding: 28px 24px 20px;
+      background: linear-gradient(135deg, var(--pink-pale), var(--pink-light));
+      border-bottom: 1px solid var(--border);
+      text-align: center;
+    }
+    .course-level {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--pink);
+      margin-bottom: 8px;
+      display: block;
+    }
+    .course-top h3 { font-size: 1.15rem; color: var(--dark); }
+    .course-body {
+      padding: 22px 24px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .course-modules { margin-bottom: 20px; }
+    .course-modules li {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85rem;
+      color: var(--text-light);
+      padding: 5px 0;
+      border-bottom: 1px solid rgba(0,0,0,0.04);
+    }
+    .course-modules li:last-child { border-bottom: none; }
+    .course-modules li i { color: var(--pink); font-size: 0.7rem; }
+    .course-card .btn { margin-top: auto; width: 100%; justify-content: center; }
+
+    /* ── Testimonial preview ── */
+    .testi-preview-section { background: var(--dark); overflow: hidden; position: relative; }
+    .testi-preview-section::before {
+      content: '"';
+      position: absolute;
+      top: -40px; left: 40px;
+      font-size: 22rem;
+      font-family: var(--font-head);
+      color: rgba(228,22,107,0.04);
+      line-height: 1;
+      pointer-events: none;
+    }
+    .testi-header .section-label  { color: var(--pink-soft); }
+    .testi-header .section-title  { color: white; }
+    .testi-header .divider { background: linear-gradient(90deg, var(--gold), var(--gold-light)); }
+
+    .testi-grid-preview {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 28px;
+    }
+    .testi-card-preview {
+      position: relative;
+      border-radius: var(--radius);
+      padding: 36px 32px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(201,168,76,0.25);
+      transition: var(--transition);
+    }
+    .testi-card-preview::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: var(--radius);
+      padding: 1px;
+      background: linear-gradient(135deg, rgba(201,168,76,0.6), transparent 50%, rgba(201,168,76,0.3));
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+    .testi-card-preview:hover {
+      background: rgba(255,255,255,0.07);
+      transform: translateY(-4px);
+    }
+    .testi-stars { color: var(--gold-light); font-size: 0.9rem; margin-bottom: 16px; }
+    .testi-text { color: rgba(255,255,255,0.82); font-size: 0.96rem; line-height: 1.85; font-style: italic; margin-bottom: 24px; }
+    .testi-author { display: flex; align-items: center; gap: 12px; }
+    .testi-avatar {
+      width: 46px; height: 46px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--pink), var(--pink-soft));
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-head);
+      font-size: 1.1rem;
+      color: white;
+      font-weight: 700;
+      flex-shrink: 0;
+      border: 2px solid rgba(201,168,76,0.4);
+    }
+    .testi-author-info strong { display: block; color: white; font-size: 0.92rem; }
+    .testi-author-info span  { color: rgba(255,255,255,0.45); font-size: 0.8rem; }
+
+    /* ── Tips teaser ── */
+    .tips-grid-preview {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .tip-card-preview {
+      background: white;
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      transition: var(--transition);
+    }
+    .tip-card-preview:hover { transform: translateY(-5px); box-shadow: var(--shadow); }
+    .tip-color-bar { height: 5px; background: linear-gradient(90deg, var(--pink), var(--pink-soft)); }
+    .tip-body { padding: 24px 22px; }
+    .tip-cat {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--pink);
+      margin-bottom: 10px;
+    }
+    .tip-body h3 { font-size: 1rem; color: var(--dark); margin-bottom: 8px; line-height: 1.4; }
+    .tip-body p  { font-size: 0.86rem; color: var(--text-light); line-height: 1.7; }
+
+    /* ── CTA Banner ── */
+    .cta-banner {
+      background: linear-gradient(135deg, var(--pink) 0%, var(--pink-dark) 100%);
+      padding: 80px 0;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-banner::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Ccircle cx='30' cy='30' r='2'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") repeat;
+    }
+    .cta-banner .container { position: relative; z-index: 1; }
+    .cta-banner h2 { font-size: clamp(1.8rem, 4vw, 2.8rem); color: white; margin-bottom: 14px; }
+    .cta-banner p  { color: rgba(255,255,255,0.85); font-size: 1.1rem; margin-bottom: 36px; max-width: 520px; margin-left: auto; margin-right: auto; }
+    .cta-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+
+    /* ── Responsive ── */
+    @media (max-width: 992px) {
+      .hero-inner  { grid-template-columns: 1fr; text-align: center; }
+      .hero-visual { margin-top: 0; order: -1; }
+      .hero-img-frame { width: 300px; height: 300px; }
+      .hero-badge2 { top: auto; bottom: 22px; left: -20px; right: auto; }
+      .hero-buttons, .hero-trust { justify-content: center; }
+      .hero-text p { margin-left: auto; margin-right: auto; }
+      .about-grid  { grid-template-columns: 1fr; }
+      .about-img-wrapper { max-width: 480px; margin: 0 auto; }
+      .about-img-wrapper .float-card { bottom: 12px; right: 12px; }
+      .stats-grid  { grid-template-columns: repeat(2, 1fr); }
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+      .courses-grid  { grid-template-columns: repeat(2, 1fr); }
+      .testi-grid-preview { grid-template-columns: 1fr; }
+      .tips-grid-preview  { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .hero-img-frame { width: 260px; height: 260px; }
+      .hero-badge2 { display: none; }
+      .services-grid { grid-template-columns: 1fr; }
+      .courses-grid  { grid-template-columns: 1fr; }
+      .stats-grid    { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- =================== NAVBAR =================== -->
+<nav class="navbar" id="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <img src="img/logo.png" alt="Luciana Fleita">
+      <div class="nav-brand">
+        <strong>Psicopeconalma</strong>
+        <span>Lic. Luciana Fleita</span>
+      </div>
+    </a>
+    <button class="hamburger" aria-label="Menú" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-menu">
+      <li><a href="index.html">Inicio</a></li>
+      <li><a href="sobre-mi.html">Sobre mí</a></li>
+      <li><a href="servicios.html">Servicios</a></li>
+      <li><a href="cursos.html">Cursos</a></li>
+      <li><a href="integral-tips.html">Integral Tips</a></li>
+      <li><a href="testimonios.html">Testimonios</a></li>
+      <li><a href="contacto.html" class="nav-btn">Agendar sesión</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- =================== HERO =================== -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-inner">
+      <div class="hero-text reveal-left">
+        <span class="eyebrow">Hola, soy</span>
+        <h1>Lic. Luciana <span>Fleita</span></h1>
+        <div class="hero-tagline">
+          <span class="tag">Psicopedagoga Integral</span>
+          <span class="tag">Coach Ontológico</span>
+          <span class="tag">Estimulación Temprana</span>
+        </div>
+        <p>Acompaño a niños, adolescentes y adultos en su proceso de aprendizaje, crecimiento personal y bienestar integral. Con 15 años de experiencia y un abordaje humano y transformador.</p>
+        <div class="hero-buttons">
+          <a href="servicios.html" class="btn btn-primary"><i class="fas fa-heart"></i>Ver mis servicios</a>
+          <a href="contacto.html" class="btn btn-outline">Agendar sesión</a>
+        </div>
+        <div class="hero-trust">
+          <div class="stars">
+            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+            <i class="fas fa-star"></i><i class="fas fa-star"></i>
+          </div>
+          <p><strong>+500 personas</strong> acompañadas en su proceso</p>
+        </div>
+      </div>
+      <div class="hero-visual reveal-right">
+        <div class="hero-img-frame">
+          <div class="ring-outer"></div>
+          <div class="photo">
+            <img src="img/logo.png" alt="Lic. Luciana Fleita – Psicopedagoga">
+          </div>
+          <div class="hero-badge">
+            <strong>15+</strong>
+            <span>años de<br>experiencia</span>
+          </div>
+          <div class="hero-badge2">
+            <i class="fas fa-certificate"></i>
+            Lic. Psicopedagogía<br>MP 255
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =================== STATS BAR =================== -->
+<div class="stats-bar">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-item reveal delay-1">
+        <div class="stat-num"><span data-target="15" data-suffix="+">0+</span></div>
+        <div class="stat-label">Años de trayectoria</div>
+      </div>
+      <div class="stat-item reveal delay-2">
+        <div class="stat-num"><span data-target="500" data-suffix="+">0+</span></div>
+        <div class="stat-label">Personas acompañadas</div>
+      </div>
+      <div class="stat-item reveal delay-3">
+        <div class="stat-num"><span data-target="4" data-suffix="">0</span></div>
+        <div class="stat-label">Cursos online</div>
+      </div>
+      <div class="stat-item reveal delay-4">
+        <div class="stat-num"><span data-target="100" data-suffix="%">0%</span></div>
+        <div class="stat-label">Abordaje integral</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- =================== ABOUT SNIPPET =================== -->
+<section>
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-img-wrapper reveal-left">
+        <img src="img/logo.png" alt="Luciana Fleita" style="border-radius:28px;">
+        <div class="float-card">
+          <strong>Psicopeconalma</strong>
+          <span>@psicope.conalma</span>
+        </div>
+      </div>
+      <div class="reveal-right">
+        <span class="section-label">Mi historia</span>
+        <h2 class="section-title">Una profesional<br>con <em>alma</em></h2>
+        <div class="divider" style="margin:14px 0 20px;"></div>
+        <p style="color:var(--text-light);line-height:1.85;margin-bottom:20px;">
+          Soy Licenciada en Psicopedagogía con más de 15 años de excelente trayectoria profesional.
+          Mi misión es acompañar a cada persona en su proceso único, con herramientas integrales
+          que combinan lo científico con lo humano.
+        </p>
+        <p style="color:var(--text-light);line-height:1.85;margin-bottom:28px;">
+          Creo profundamente que el bienestar es un camino que se construye con autoconocimiento,
+          hábitos, vínculos saludables y un propósito claro. Amo lo que hago, y eso se siente.
+        </p>
+        <div class="about-credentials">
+          <div class="cred-item delay-1 reveal">
+            <i class="fas fa-graduation-cap"></i>
+            <span>Lic. en Psicopedagogía – Auxiliar en Estimulación Temprana</span>
+          </div>
+          <div class="cred-item delay-2 reveal">
+            <i class="fas fa-brain"></i>
+            <span>Coach Ontológico Profesional – Acompañante en Biodescodificación</span>
+          </div>
+          <div class="cred-item delay-3 reveal">
+            <i class="fas fa-spa"></i>
+            <span>Instructora de Yoga, Zen Shiatsu y Profesora de Danzas</span>
+          </div>
+          <div class="cred-item delay-4 reveal">
+            <i class="fas fa-seedling"></i>
+            <span>Creadora del Método Lubell-Yoga · LF Bienestar Natural</span>
+          </div>
+        </div>
+        <a href="sobre-mi.html" class="btn btn-primary">Conocer más sobre mí</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =================== SERVICES =================== -->
+<section class="services-section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label">Lo que ofrezco</span>
+      <h2 class="section-title">Mis Especialidades</h2>
+      <div class="divider"></div>
+      <p class="section-desc">Un acompañamiento integral adaptado a niños, adolescentes y adultos, con atención presencial y virtual.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card reveal delay-1">
+        <div class="service-icon"><i class="fas fa-child"></i></div>
+        <h3>Diagnóstico Psicopedagógico</h3>
+        <p>Evaluación integral del aprendizaje con tratamiento personalizado para niños, adolescentes y adultos.</p>
+      </div>
+      <div class="service-card reveal delay-2">
+        <div class="service-icon"><i class="fas fa-compass"></i></div>
+        <h3>Orientación Vocacional</h3>
+        <p>Acompañamiento profundo para descubrir tu talento, pasión y el camino profesional que te llena de sentido.</p>
+      </div>
+      <div class="service-card reveal delay-3">
+        <div class="service-icon"><i class="fas fa-baby"></i></div>
+        <h3>Estimulación Temprana</h3>
+        <p>Desarrollo cognitivo, motor y emocional para los primeros años de vida con técnicas especializadas.</p>
+      </div>
+      <div class="service-card reveal delay-1">
+        <div class="service-icon"><i class="fas fa-lightbulb"></i></div>
+        <h3>Coaching Ontológico</h3>
+        <p>Herramientas transformadoras para el autoconocimiento, liderazgo personal y la vida que querés vivir.</p>
+      </div>
+      <div class="service-card reveal delay-2">
+        <div class="service-icon"><i class="fas fa-briefcase"></i></div>
+        <h3>Psicopedagogía Laboral</h3>
+        <p>Consultoría para empresas e instituciones: selección, capacitación y evaluaciones psicolaborales.</p>
+      </div>
+      <div class="service-card reveal delay-3">
+        <div class="service-icon"><i class="fas fa-users"></i></div>
+        <h3>Asesoramiento Familiar</h3>
+        <p>Guía y acompañamiento a padres, docentes e instituciones en el proceso educativo y vincular.</p>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:48px;">
+      <a href="servicios.html" class="btn btn-outline">Ver todos los servicios</a>
+    </div>
+  </div>
+</section>
+
+<!-- =================== COURSES TEASER =================== -->
+<section>
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label">Formación online</span>
+      <h2 class="section-title">Mis Cursos</h2>
+      <div class="divider"></div>
+      <p class="section-desc">Transformá tu vida desde donde estés con mis programas online diseñados para un cambio real y duradero.</p>
+    </div>
+    <div class="courses-grid">
+      <div class="course-card reveal delay-1">
+        <div class="course-top">
+          <span class="course-level">Nivel I</span>
+          <h3>Claves del Bienestar</h3>
+        </div>
+        <div class="course-body">
+          <ul class="course-modules">
+            <li><i class="fas fa-circle"></i>Patrones limitantes</li>
+            <li><i class="fas fa-circle"></i>Liderazgo personal</li>
+            <li><i class="fas fa-circle"></i>Autoestima</li>
+            <li><i class="fas fa-circle"></i>Dinámicas profundas</li>
+            <li><i class="fas fa-circle"></i>Seguimiento personalizado</li>
+          </ul>
+          <a href="cursos.html" class="btn btn-primary" style="font-size:0.88rem;padding:11px 24px;">Ver curso</a>
+        </div>
+      </div>
+      <div class="course-card reveal delay-2">
+        <div class="course-top">
+          <span class="course-level">Nivel II</span>
+          <h3>Vida Organizada y con Sentido</h3>
+        </div>
+        <div class="course-body">
+          <ul class="course-modules">
+            <li><i class="fas fa-circle"></i>Planificá con propósito</li>
+            <li><i class="fas fa-circle"></i>Creando hábitos</li>
+            <li><i class="fas fa-circle"></i>Vence la procrastinación</li>
+            <li><i class="fas fa-circle"></i>Sistema de organización</li>
+            <li><i class="fas fa-circle"></i>Agenda de bienestar</li>
+          </ul>
+          <a href="cursos.html" class="btn btn-primary" style="font-size:0.88rem;padding:11px 24px;">Ver curso</a>
+        </div>
+      </div>
+      <div class="course-card reveal delay-3">
+        <div class="course-top" style="background:linear-gradient(135deg,#fff8e7,#fdefc5);">
+          <span class="course-level" style="color:#8a6200;">Bimodal</span>
+          <h3>Orientación Vocacional</h3>
+        </div>
+        <div class="course-body">
+          <ul class="course-modules">
+            <li><i class="fas fa-circle"></i>¿Cuál es mi camino?</li>
+            <li><i class="fas fa-circle"></i>Descubrí tu talento y pasión</li>
+            <li><i class="fas fa-circle"></i>1 mes de duración</li>
+            <li><i class="fas fa-circle"></i>Seguimiento personalizado</li>
+            <li><i class="fas fa-circle"></i>Modalidad presencial + virtual</li>
+          </ul>
+          <a href="cursos.html" class="btn btn-gold" style="font-size:0.88rem;padding:11px 24px;">Ver curso</a>
+        </div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:48px;">
+      <a href="cursos.html" class="btn btn-outline">Ver todos los cursos</a>
+    </div>
+  </div>
+</section>
+
+<!-- =================== TESTIMONIALS PREVIEW =================== -->
+<section class="testi-preview-section">
+  <div class="container">
+    <div class="section-header testi-header">
+      <span class="section-label">Lo que dicen</span>
+      <h2 class="section-title">Testimonios</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="testi-grid-preview">
+      <div class="testi-card-preview reveal delay-1">
+        <div class="testi-stars">
+          <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+          <i class="fas fa-star"></i><i class="fas fa-star"></i>
+        </div>
+        <p class="testi-text">"Sin poder dejar de agradecer a ella Lu...!!! Nuestra mano derecha en tips, paciencia, cariño y una pasión tan grande por su profesión que se siente y se ven los resultados...!! Gracias gracias gracias."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">G</div>
+          <div class="testi-author-info">
+            <strong>Gabriela Z.</strong>
+            <span>Mamá de Noah</span>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card-preview reveal delay-2">
+        <div class="testi-stars">
+          <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+          <i class="fas fa-star"></i><i class="fas fa-star"></i>
+        </div>
+        <p class="testi-text">"Un acompañamiento increíble, con herramientas reales y mucho compromiso. Luciana tiene esa capacidad única de hacer que cada sesión sea transformadora."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">M</div>
+          <div class="testi-author-info">
+            <strong>María L.</strong>
+            <span>Paciente – Sesiones individuales</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:48px;">
+      <a href="testimonios.html" class="btn btn-gold">Ver todos los testimonios</a>
+    </div>
+  </div>
+</section>
+
+<!-- =================== INTEGRAL TIPS TEASER =================== -->
+<section>
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label">Aprendizaje continuo</span>
+      <h2 class="section-title">Integral Tips</h2>
+      <div class="divider"></div>
+      <p class="section-desc">Recursos, consejos y herramientas prácticas para tu bienestar y el de tu familia.</p>
+    </div>
+    <div class="tips-grid-preview">
+      <div class="tip-card-preview reveal delay-1">
+        <div class="tip-color-bar"></div>
+        <div class="tip-body">
+          <p class="tip-cat">Aprendizaje</p>
+          <h3>Cómo crear un ambiente de estudio libre de distractores</h3>
+          <p>El ambiente es muy importante. Debe ser un espacio simple, ordenado, con bajo nivel de estímulos...</p>
+        </div>
+      </div>
+      <div class="tip-card-preview reveal delay-2">
+        <div class="tip-color-bar" style="background:linear-gradient(90deg,var(--gold),var(--gold-light));"></div>
+        <div class="tip-body">
+          <p class="tip-cat" style="color:#8a6200;">Bienestar</p>
+          <h3>Patrones limitantes: cómo identificarlos y transformarlos</h3>
+          <p>Los patrones que repetimos sin darnos cuenta muchas veces nos alejan de lo que realmente queremos...</p>
+        </div>
+      </div>
+      <div class="tip-card-preview reveal delay-3">
+        <div class="tip-color-bar" style="background:linear-gradient(90deg,#7C3AED,#A78BFA);"></div>
+        <div class="tip-body">
+          <p class="tip-cat" style="color:#7C3AED;">Familia</p>
+          <h3>Orientación vocacional: acompañá a tus hijos en la elección</h3>
+          <p>La presión y el miedo a elegir mal son de los mayores obstáculos en los jóvenes. Así podés ayudar...</p>
+        </div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:48px;">
+      <a href="integral-tips.html" class="btn btn-outline">Ver todos los tips</a>
+    </div>
+  </div>
+</section>
+
+<!-- =================== CTA BANNER =================== -->
+<section class="cta-banner">
+  <div class="container">
+    <span class="section-label" style="color:rgba(255,255,255,0.75);">¿Estás lista para el cambio?</span>
+    <h2>Agendá tu primera consulta</h2>
+    <p>Presencial en Andresito, Misiones · Virtual para todo el país · Atención a todas las edades</p>
+    <div class="cta-btns">
+      <a href="contacto.html" class="btn btn-white"><i class="fas fa-calendar-check"></i>Reservar sesión</a>
+      <a href="https://wa.me/5493757503451" target="_blank" class="btn" style="background:rgba(255,255,255,0.15);color:white;border:2px solid rgba(255,255,255,0.4);">
+        <i class="fab fa-whatsapp"></i>WhatsApp directo
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- =================== FOOTER =================== -->
+<footer>
+  <div class="container">
+    <div class="footer-simple">
+      <div class="footer-logo-row">
+        <img src="img/logo.png" alt="Psicopeconalma">
+        <strong>Psicopeconalma</strong>
+      </div>
+      <p class="footer-tagline">Lic. Luciana Fleita · Psicopedagoga Integral · Andresito, Misiones</p>
+      <nav class="footer-nav-links">
+        <a href="index.html">Inicio</a>
+        <a href="sobre-mi.html">Sobre mí</a>
+        <a href="servicios.html">Servicios</a>
+        <a href="cursos.html">Cursos</a>
+        <a href="integral-tips.html">Integral Tips</a>
+        <a href="testimonios.html">Testimonios</a>
+        <a href="contacto.html">Contacto</a>
+      </nav>
+      <div class="social-links">
+        <a href="https://www.instagram.com/psicope.conalma/" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="https://wa.me/5493757503451" target="_blank" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+      </div>
+      <hr class="footer-divider">
+      <p class="footer-copy">Psicopeconalma · 2026</p>
+    </div>
+  </div>
+</footer>
+
+<!-- WhatsApp float -->
+<a class="wa-float" href="https://wa.me/5493757503451" target="_blank" title="Escribime por WhatsApp">
+  <i class="fab fa-whatsapp"></i>
+</a>
+
+<script src="js/main.js"></script>
+</body>
+</html>

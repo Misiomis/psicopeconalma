@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Servicios – Psicopeconalma | Lic. Luciana Fleita</title>
+  <meta name="description" content="Diagnóstico psicopedagógico, orientación vocacional, estimulación temprana, coaching ontológico y psicopedagogía laboral. Presencial y virtual.">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    /* ── Service detail cards ── */
+    .service-block {
+      margin-bottom: 72px;
+      scroll-margin-top: 100px;
+    }
+    .service-block:last-child { margin-bottom: 0; }
+
+    .service-detail-grid {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 56px;
+      align-items: start;
+    }
+    .service-detail-grid.reverse { direction: rtl; }
+    .service-detail-grid.reverse > * { direction: ltr; }
+
+    .service-side-card {
+      background: linear-gradient(145deg, var(--pink-pale), var(--pink-light));
+      border-radius: var(--radius-lg);
+      padding: 40px 32px;
+      text-align: center;
+      border: 1px solid var(--border);
+      position: sticky;
+      top: 110px;
+    }
+    .service-side-card.gold-bg {
+      background: linear-gradient(145deg, #fff8e7, #fdefc5);
+    }
+    .service-side-card .big-icon {
+      font-size: 3.5rem;
+      color: var(--pink);
+      margin-bottom: 16px;
+      display: block;
+    }
+    .service-side-card.gold-bg .big-icon { color: var(--gold); }
+    .service-side-card h3 { font-size: 1.4rem; color: var(--dark); margin-bottom: 12px; }
+    .service-side-card .target-tag {
+      background: white;
+      color: var(--text-light);
+      padding: 6px 14px;
+      border-radius: 50px;
+      font-size: 0.8rem;
+      margin-bottom: 20px;
+      display: inline-block;
+    }
+    .service-side-card .side-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 20px;
+      text-align: left;
+    }
+    .service-side-card .side-meta-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.85rem;
+      color: var(--text);
+      background: rgba(255,255,255,0.7);
+      padding: 10px 14px;
+      border-radius: 10px;
+    }
+    .service-side-card .side-meta-item i { color: var(--pink); }
+
+    .service-content h2 { font-size: 2rem; color: var(--dark); margin-bottom: 16px; }
+    .service-content .lead {
+      font-size: 1.06rem;
+      color: var(--text-light);
+      line-height: 1.85;
+      margin-bottom: 28px;
+      border-left: 3px solid var(--pink);
+      padding-left: 18px;
+    }
+    .service-content p { color: var(--text-light); line-height: 1.85; margin-bottom: 16px; }
+
+    .service-list-title {
+      font-family: var(--font-head);
+      font-size: 1.15rem;
+      color: var(--dark);
+      margin: 28px 0 16px;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .service-list-title i { color: var(--pink); }
+
+    .service-items-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+    .service-item-pill {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--pink-pale);
+      border: 1px solid var(--border);
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      color: var(--text);
+      transition: var(--transition);
+    }
+    .service-item-pill:hover {
+      background: var(--pink-light);
+      border-color: rgba(228,22,107,0.3);
+    }
+    .service-item-pill i { color: var(--pink); font-size: 0.75rem; flex-shrink: 0; }
+    .service-item-pill.gold {
+      background: var(--gold-pale);
+      border-color: rgba(201,168,76,0.3);
+    }
+    .service-item-pill.gold i { color: var(--gold); }
+
+    /* ── Separator ── */
+    .section-sep {
+      border: none;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--border), transparent);
+      margin: 72px 0;
+    }
+
+    /* ── Laboral section ── */
+    .laboral-section { background: var(--dark); padding: 90px 0; }
+    .laboral-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 60px;
+      align-items: center;
+    }
+    .laboral-left h2 { color: white; font-size: 2.2rem; margin-bottom: 16px; }
+    .laboral-left p  { color: rgba(255,255,255,0.7); line-height: 1.85; margin-bottom: 20px; }
+    .laboral-left .for-who {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+    }
+    .laboral-left .for-who h4 { color: var(--pink-soft); margin-bottom: 12px; font-size: 0.9rem; letter-spacing: 1px; text-transform: uppercase; }
+    .laboral-left .for-who li {
+      color: rgba(255,255,255,0.7);
+      padding: 6px 0;
+      font-size: 0.9rem;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .laboral-left .for-who li i { color: var(--pink-soft); font-size: 0.7rem; }
+
+    .laboral-services-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .laboral-service-card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: var(--radius);
+      padding: 24px 20px;
+      transition: var(--transition);
+    }
+    .laboral-service-card:hover {
+      background: rgba(228,22,107,0.12);
+      border-color: rgba(228,22,107,0.3);
+      transform: translateY(-4px);
+    }
+    .laboral-service-card i {
+      font-size: 1.5rem;
+      color: var(--pink-soft);
+      margin-bottom: 12px;
+      display: block;
+    }
+    .laboral-service-card h4 { color: white; font-size: 0.95rem; margin-bottom: 6px; }
+    .laboral-service-card p  { color: rgba(255,255,255,0.55); font-size: 0.82rem; line-height: 1.6; }
+
+    /* ── CTA bar ── */
+    .services-cta {
+      background: linear-gradient(135deg, var(--pink), var(--pink-dark));
+      padding: 64px 0;
+      text-align: center;
+    }
+    .services-cta h2 { color: white; font-size: 2rem; margin-bottom: 12px; }
+    .services-cta p  { color: rgba(255,255,255,0.85); margin-bottom: 32px; }
+    .services-cta .cta-cards {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .cta-card {
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.25);
+      border-radius: var(--radius);
+      padding: 20px 28px;
+      color: white;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      transition: var(--transition);
+    }
+    .cta-card:hover { background: rgba(255,255,255,0.22); transform: translateY(-3px); }
+    .cta-card i { font-size: 1.3rem; }
+
+    @media (max-width: 992px) {
+      .service-detail-grid { grid-template-columns: 1fr; }
+      .service-detail-grid.reverse { direction: ltr; }
+      .service-side-card { position: static; }
+      .laboral-grid { grid-template-columns: 1fr; }
+      .laboral-services-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 600px) {
+      .service-items-grid { grid-template-columns: 1fr; }
+      .laboral-services-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <img src="img/logo.png" alt="Luciana Fleita">
+      <div class="nav-brand"><strong>Psicopeconalma</strong><span>Lic. Luciana Fleita</span></div>
+    </a>
+    <button class="hamburger"><span></span><span></span><span></span></button>
+    <ul class="nav-menu">
+      <li><a href="index.html">Inicio</a></li>
+      <li><a href="sobre-mi.html">Sobre mí</a></li>
+      <li><a href="servicios.html" class="active">Servicios</a></li>
+      <li><a href="cursos.html">Cursos</a></li>
+      <li><a href="integral-tips.html">Integral Tips</a></li>
+      <li><a href="testimonios.html">Testimonios</a></li>
+      <li><a href="contacto.html" class="nav-btn">Agendar sesión</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <div class="container">
+    <div class="breadcrumb"><a href="index.html">Inicio</a><span>›</span><span>Servicios</span></div>
+    <span class="section-label">Todo lo que ofrezco</span>
+    <h1>Mis Servicios</h1>
+    <p>Atención presencial en Andresito, Misiones · Virtual para todo el país · Todas las edades</p>
+  </div>
+</div>
+
+<!-- MAIN SERVICES -->
+<section>
+  <div class="container">
+
+    <!-- 1. Atención Psicopedagógica -->
+    <div class="service-block" id="psicopedagogia">
+      <div class="service-detail-grid">
+        <div class="service-side-card reveal-left">
+          <span class="big-icon"><i class="fas fa-brain"></i></span>
+          <h3>Atención Psicopedagógica</h3>
+          <span class="target-tag"><i class="fas fa-users"></i> Niños · Adolescentes · Adultos</span>
+          <div class="side-meta">
+            <div class="side-meta-item"><i class="fas fa-map-marker-alt"></i>Presencial – Andresito, Misiones</div>
+            <div class="side-meta-item"><i class="fas fa-laptop"></i>Virtual – Todo el país</div>
+            <div class="side-meta-item"><i class="fas fa-phone"></i>Turnos: 3757-503451</div>
+          </div>
+          <a href="contacto.html" class="btn btn-primary" style="margin-top:20px;width:100%;justify-content:center;">Agendar consulta</a>
+        </div>
+        <div class="service-content reveal-right">
+          <span class="section-label">Especialidad principal</span>
+          <h2>Diagnóstico y Tratamiento Psicopedagógico</h2>
+          <p class="lead">Un espacio profesional, cálido y comprometido para evaluar, acompañar y potenciar los procesos de aprendizaje de niños, adolescentes y adultos.</p>
+          <p>El diagnóstico psicopedagógico permite identificar las fortalezas y dificultades en el proceso de aprendizaje, diseñando un plan de intervención personalizado que acompaña a la persona en su singularidad.</p>
+
+          <p class="service-list-title"><i class="fas fa-list-check"></i> Servicios incluidos</p>
+          <div class="service-items-grid">
+            <div class="service-item-pill"><i class="fas fa-circle-dot"></i>Diagnóstico y tratamiento</div>
+            <div class="service-item-pill"><i class="fas fa-circle-dot"></i>Técnicas de estudio</div>
+            <div class="service-item-pill"><i class="fas fa-circle-dot"></i>Orientación vocacional</div>
+            <div class="service-item-pill"><i class="fas fa-circle-dot"></i>Reorientación vocacional</div>
+            <div class="service-item-pill"><i class="fas fa-circle-dot"></i>Estimulación cognitiva</div>
+            <div class="service-item-pill"><i class="fas fa-circle-dot"></i>Organización diaria</div>
+            <div class="service-item-pill"><i class="fas fa-circle-dot"></i>Estimulación temprana</div>
+            <div class="service-item-pill"><i class="fas fa-circle-dot"></i>Coaching</div>
+            <div class="service-item-pill"><i class="fas fa-circle-dot"></i>Asesoramiento a padres</div>
+            <div class="service-item-pill"><i class="fas fa-circle-dot"></i>Asesoramiento a docentes</div>
+          </div>
+          <a href="contacto.html" class="btn btn-outline">Solicitar turno</a>
+        </div>
+      </div>
+    </div>
+
+    <hr class="section-sep">
+
+    <!-- 2. Orientación Vocacional -->
+    <div class="service-block" id="vocacional">
+      <div class="service-detail-grid reverse">
+        <div class="service-side-card reveal-right">
+          <span class="big-icon"><i class="fas fa-compass"></i></span>
+          <h3>Orientación Vocacional</h3>
+          <span class="target-tag"><i class="fas fa-user-graduate"></i> Jóvenes y adultos</span>
+          <div class="side-meta">
+            <div class="side-meta-item"><i class="fas fa-clock"></i>1 mes de duración</div>
+            <div class="side-meta-item"><i class="fas fa-user"></i>Seguimiento personalizado</div>
+            <div class="side-meta-item"><i class="fas fa-laptop"></i>Modalidad bimodal</div>
+          </div>
+          <a href="contacto.html" class="btn btn-primary" style="margin-top:20px;width:100%;justify-content:center;">Consultar</a>
+        </div>
+        <div class="service-content reveal-left">
+          <span class="section-label">¿Cuál es mi camino?</span>
+          <h2>Orientación Vocacional Integral</h2>
+          <p class="lead">¿Cómo sé si estoy en el camino correcto? ¿Qué carrera será mejor para mí? ¿Cómo descubro mi talento y mi pasión? Te acompaño a responder estas preguntas.</p>
+          <p>La orientación vocacional es un proceso profundo de autoconocimiento que va mucho más allá de elegir una carrera. Es descubrir quién sos, qué te apasiona, cuáles son tus talentos y cómo construir un proyecto de vida con sentido.</p>
+          <p>Con el miedo a elegir mal, la presión familiar y las dudas sobre el futuro, este espacio profesional ofrece herramientas concretas para tomar decisiones desde la claridad y la confianza.</p>
+          <div class="service-items-grid">
+            <div class="service-item-pill"><i class="fas fa-circle-dot"></i>Autoconocimiento profundo</div>
+            <div class="service-item-pill"><i class="fas fa-circle-dot"></i>Identificación de talentos</div>
+            <div class="service-item-pill"><i class="fas fa-circle-dot"></i>Exploración de intereses</div>
+            <div class="service-item-pill"><i class="fas fa-circle-dot"></i>Proyecto de vida</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <hr class="section-sep">
+
+    <!-- 3. Estimulación Temprana -->
+    <div class="service-block" id="estimulacion">
+      <div class="service-detail-grid">
+        <div class="service-side-card reveal-left">
+          <span class="big-icon"><i class="fas fa-baby"></i></span>
+          <h3>Estimulación Temprana</h3>
+          <span class="target-tag"><i class="fas fa-child"></i> 0 a 6 años</span>
+          <div class="side-meta">
+            <div class="side-meta-item"><i class="fas fa-map-marker-alt"></i>Presencial – consultorio</div>
+            <div class="side-meta-item"><i class="fas fa-users"></i>Asesoramiento a padres</div>
+          </div>
+          <a href="contacto.html" class="btn btn-primary" style="margin-top:20px;width:100%;justify-content:center;">Consultar</a>
+        </div>
+        <div class="service-content reveal-right">
+          <span class="section-label">Primeros años de vida</span>
+          <h2>Estimulación Temprana Integral</h2>
+          <p class="lead">Los primeros años de vida son fundamentales para el desarrollo cognitivo, emocional y motor de los niños. Acompañamos ese proceso con mirada especializada.</p>
+          <p>La estimulación temprana busca potenciar las capacidades innatas de los niños en sus primeros años, brindando experiencias que favorezcan su desarrollo integral. Cada niño tiene su propio ritmo y potencial único.</p>
+          <div class="service-items-grid">
+            <div class="service-item-pill"><i class="fas fa-circle-dot"></i>Desarrollo cognitivo</div>
+            <div class="service-item-pill"><i class="fas fa-circle-dot"></i>Desarrollo motor</div>
+            <div class="service-item-pill"><i class="fas fa-circle-dot"></i>Desarrollo del lenguaje</div>
+            <div class="service-item-pill"><i class="fas fa-circle-dot"></i>Desarrollo socioemocional</div>
+            <div class="service-item-pill"><i class="fas fa-circle-dot"></i>Guía a los padres</div>
+            <div class="service-item-pill"><i class="fas fa-circle-dot"></i>Evaluación del desarrollo</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <hr class="section-sep">
+
+    <!-- 4. Coaching -->
+    <div class="service-block" id="coaching">
+      <div class="service-detail-grid reverse">
+        <div class="service-side-card gold-bg reveal-right">
+          <span class="big-icon"><i class="fas fa-lightbulb"></i></span>
+          <h3>Coaching Ontológico</h3>
+          <span class="target-tag"><i class="fas fa-user"></i> Adolescentes y adultos</span>
+          <div class="side-meta" style="--pink:var(--gold);">
+            <div class="side-meta-item"><i class="fas fa-laptop" style="color:var(--gold)"></i>Sesiones virtuales disponibles</div>
+            <div class="side-meta-item"><i class="fas fa-redo" style="color:var(--gold)"></i>Proceso de varias sesiones</div>
+          </div>
+          <a href="contacto.html" class="btn btn-gold" style="margin-top:20px;width:100%;justify-content:center;">Consultar</a>
+        </div>
+        <div class="service-content reveal-left">
+          <span class="section-label">Transformación personal</span>
+          <h2>Coaching Ontológico Profesional</h2>
+          <p class="lead">Herramientas poderosas para el autoconocimiento, liderazgo personal y la construcción de la vida que realmente querés vivir.</p>
+          <p>El coaching ontológico trabaja desde el ser, no solo desde el hacer. Es un proceso de transformación que te ayuda a identificar patrones que ya no te sirven, reconectar con tus valores y diseñar acciones concretas hacia tus objetivos.</p>
+          <div class="service-items-grid">
+            <div class="service-item-pill gold"><i class="fas fa-circle-dot"></i>Patrones limitantes</div>
+            <div class="service-item-pill gold"><i class="fas fa-circle-dot"></i>Autoestima y confianza</div>
+            <div class="service-item-pill gold"><i class="fas fa-circle-dot"></i>Liderazgo personal</div>
+            <div class="service-item-pill gold"><i class="fas fa-circle-dot"></i>Gestión emocional</div>
+            <div class="service-item-pill gold"><i class="fas fa-circle-dot"></i>Propósito de vida</div>
+            <div class="service-item-pill gold"><i class="fas fa-circle-dot"></i>Toma de decisiones</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PSICOPEDAGOGÍA LABORAL -->
+<section class="laboral-section" id="laboral">
+  <div class="container">
+    <div class="laboral-grid">
+      <div class="laboral-left reveal-left">
+        <span style="font-family:var(--font-script);font-size:1.4rem;color:var(--pink-soft);">Para organizaciones</span>
+        <h2>Psicopedagogía<br>Laboral</h2>
+        <p>Acompaño a empresas, instituciones y organizaciones con servicios especializados de consultoría psicopedagógica orientados al desarrollo humano y organizacional.</p>
+        <div class="for-who">
+          <h4><i class="fas fa-building"></i> Dirigido a</h4>
+          <ul>
+            <li><i class="fas fa-circle"></i>Instituciones educativas</li>
+            <li><i class="fas fa-circle"></i>Organizaciones y empresas</li>
+            <li><i class="fas fa-circle"></i>Equipos de recursos humanos</li>
+          </ul>
+        </div>
+        <div style="margin-top:24px;">
+          <a href="contacto.html" class="btn btn-primary"><i class="fas fa-handshake"></i>Solicitar consultoría</a>
+        </div>
+      </div>
+      <div class="laboral-services-grid reveal-right">
+        <div class="laboral-service-card">
+          <i class="fas fa-file-alt"></i>
+          <h4>Descriptivo de cargo/puesto</h4>
+          <p>Elaboración detallada de perfiles y descriptivos para cada posición de la organización.</p>
+        </div>
+        <div class="laboral-service-card">
+          <i class="fas fa-users-cog"></i>
+          <h4>Selección por competencias</h4>
+          <p>Proceso de selección basado en competencias para encontrar el mejor talento.</p>
+        </div>
+        <div class="laboral-service-card">
+          <i class="fas fa-chalkboard-teacher"></i>
+          <h4>Capacitación</h4>
+          <p>Programas de formación y desarrollo adaptados a las necesidades de tu equipo.</p>
+        </div>
+        <div class="laboral-service-card">
+          <i class="fas fa-chart-bar"></i>
+          <h4>Evaluaciones psicolaborales</h4>
+          <p>Evaluación integral de competencias, actitudes y aptitudes del personal.</p>
+        </div>
+        <div class="laboral-service-card">
+          <i class="fas fa-sync-alt"></i>
+          <h4>Promotor de cambio</h4>
+          <p>Acompañamiento en procesos de transformación organizacional y cultural.</p>
+        </div>
+        <div class="laboral-service-card">
+          <i class="fas fa-graduation-cap"></i>
+          <h4>Aprendizaje laboral</h4>
+          <p>Estrategias para potenciar el aprendizaje continuo en el entorno laboral.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="services-cta">
+  <div class="container">
+    <span style="font-family:var(--font-script);font-size:1.4rem;color:rgba(255,255,255,0.8);">¿Cuál es tu necesidad?</span>
+    <h2>Hablemos de tu situación</h2>
+    <p>Cada proceso es único. Agendá una consulta y encontremos juntas el mejor camino para vos.</p>
+    <div class="cta-cards">
+      <a href="contacto.html" class="cta-card"><i class="fas fa-calendar-check"></i>Agendar turno</a>
+      <a href="https://wa.me/5493757503451" target="_blank" class="cta-card"><i class="fab fa-whatsapp"></i>WhatsApp directo</a>
+      <a href="cursos.html" class="cta-card"><i class="fas fa-laptop"></i>Ver cursos online</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-simple">
+      <div class="footer-logo-row">
+        <img src="img/logo.png" alt="Psicopeconalma">
+        <strong>Psicopeconalma</strong>
+      </div>
+      <p class="footer-tagline">Lic. Luciana Fleita · Psicopedagoga Integral · Andresito, Misiones</p>
+      <nav class="footer-nav-links">
+        <a href="index.html">Inicio</a>
+        <a href="sobre-mi.html">Sobre mí</a>
+        <a href="servicios.html">Servicios</a>
+        <a href="cursos.html">Cursos</a>
+        <a href="integral-tips.html">Integral Tips</a>
+        <a href="testimonios.html">Testimonios</a>
+        <a href="contacto.html">Contacto</a>
+      </nav>
+      <div class="social-links">
+        <a href="https://www.instagram.com/psicope.conalma/" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="https://wa.me/5493757503451" target="_blank" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+      </div>
+      <hr class="footer-divider">
+      <p class="footer-copy">Psicopeconalma · 2026</p>
+    </div>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/5493757503451" target="_blank"><i class="fab fa-whatsapp"></i></a>
+<script src="js/main.js"></script>
+</body>
+</html>

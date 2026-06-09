@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sobre mí – Lic. Luciana Fleita | Psicopeconalma</title>
+  <meta name="description" content="Conocé la historia, formación y filosofía de Lic. Luciana Fleita – Psicopedagoga integral con 15 años de experiencia.">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    /* ── Story section ── */
+    .story-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 80px;
+      align-items: start;
+    }
+    .story-img-col { position: sticky; top: 110px; }
+    .story-portrait {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+    }
+    .story-portrait img {
+      width: 100%;
+      display: block;
+      object-fit: cover;
+      object-position: top center;
+      aspect-ratio: 4/5;
+    }
+    .story-portrait .quote-float {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      background: linear-gradient(to top, rgba(28,16,40,0.92), transparent);
+      padding: 40px 24px 24px;
+      color: white;
+    }
+    .story-portrait .quote-float blockquote {
+      font-family: var(--font-script);
+      font-size: 1.4rem;
+      line-height: 1.4;
+      color: rgba(255,255,255,0.92);
+    }
+    .story-portrait .quote-float cite {
+      font-size: 0.8rem;
+      color: var(--pink-soft);
+      font-style: normal;
+      margin-top: 8px;
+      display: block;
+    }
+
+    .story-text h2 {
+      font-size: 2.2rem;
+      color: var(--dark);
+      margin-bottom: 8px;
+    }
+    .story-text .intro-p {
+      font-size: 1.1rem;
+      color: var(--text-light);
+      line-height: 1.9;
+      margin-bottom: 24px;
+      border-left: 3px solid var(--pink);
+      padding-left: 18px;
+    }
+    .story-text p {
+      color: var(--text-light);
+      line-height: 1.85;
+      margin-bottom: 18px;
+    }
+
+    /* ── Timeline ── */
+    .timeline { margin: 48px 0; }
+    .timeline-title {
+      font-family: var(--font-head);
+      font-size: 1.5rem;
+      color: var(--dark);
+      margin-bottom: 32px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .timeline-title i { color: var(--pink); }
+    .tl-item {
+      display: flex;
+      gap: 20px;
+      margin-bottom: 28px;
+      position: relative;
+    }
+    .tl-item::before {
+      content: '';
+      position: absolute;
+      left: 19px;
+      top: 42px;
+      bottom: -28px;
+      width: 2px;
+      background: var(--border);
+    }
+    .tl-item:last-child::before { display: none; }
+    .tl-icon {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      background: var(--pink-light);
+      border: 3px solid white;
+      box-shadow: 0 0 0 2px var(--pink);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--pink);
+      font-size: 0.9rem;
+      flex-shrink: 0;
+      z-index: 1;
+    }
+    .tl-body h4 { font-size: 0.98rem; color: var(--dark); margin-bottom: 4px; }
+    .tl-body p  { font-size: 0.86rem; color: var(--text-light); }
+
+    /* ── Values ── */
+    .values-section { background: var(--pink-pale); }
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+    .value-card {
+      text-align: center;
+      padding: 36px 20px;
+      border-radius: var(--radius);
+      background: white;
+      border: 1px solid var(--border);
+      transition: var(--transition);
+    }
+    .value-card:hover { transform: translateY(-5px); box-shadow: var(--shadow); }
+    .value-card .ico {
+      font-size: 2.2rem;
+      color: var(--pink);
+      margin-bottom: 14px;
+    }
+    .value-card h4 { font-size: 1.05rem; color: var(--dark); margin-bottom: 8px; }
+    .value-card p  { font-size: 0.85rem; color: var(--text-light); line-height: 1.7; }
+
+    /* ── Credentials full list ── */
+    .credentials-section { background: var(--off-white); }
+    .credentials-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+    }
+    .cred-group {
+      background: white;
+      border-radius: var(--radius);
+      padding: 32px;
+      border: 1px solid var(--border);
+    }
+    .cred-group h3 {
+      font-size: 1.1rem;
+      color: var(--dark);
+      margin-bottom: 20px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--pink-light);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .cred-group h3 i { color: var(--pink); }
+    .cred-group li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 9px 0;
+      border-bottom: 1px solid rgba(0,0,0,0.05);
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+    .cred-group li:last-child { border-bottom: none; }
+    .cred-group li i { color: var(--pink); margin-top: 2px; flex-shrink: 0; }
+
+    /* ── CTA ── */
+    .about-cta {
+      background: linear-gradient(135deg, var(--pink), var(--pink-dark));
+      border-radius: var(--radius-lg);
+      padding: 60px 48px;
+      text-align: center;
+      color: white;
+    }
+    .about-cta h3 { font-size: 2rem; margin-bottom: 12px; }
+    .about-cta p  { opacity: 0.85; margin-bottom: 28px; font-size: 1.05rem; }
+
+    @media (max-width: 992px) {
+      .story-grid { grid-template-columns: 1fr; }
+      .story-img-col { position: static; }
+      .story-portrait img { aspect-ratio: 16/9; }
+      .values-grid { grid-template-columns: repeat(2,1fr); }
+      .credentials-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .values-grid { grid-template-columns: 1fr; }
+      .about-cta { padding: 40px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <img src="img/logo.png" alt="Luciana Fleita">
+      <div class="nav-brand">
+        <strong>Psicopeconalma</strong>
+        <span>Lic. Luciana Fleita</span>
+      </div>
+    </a>
+    <button class="hamburger" aria-label="Menú"><span></span><span></span><span></span></button>
+    <ul class="nav-menu">
+      <li><a href="index.html">Inicio</a></li>
+      <li><a href="sobre-mi.html" class="active">Sobre mí</a></li>
+      <li><a href="servicios.html">Servicios</a></li>
+      <li><a href="cursos.html">Cursos</a></li>
+      <li><a href="integral-tips.html">Integral Tips</a></li>
+      <li><a href="testimonios.html">Testimonios</a></li>
+      <li><a href="contacto.html" class="nav-btn">Agendar sesión</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <div class="container">
+    <div class="breadcrumb">
+      <a href="index.html">Inicio</a>
+      <span>›</span>
+      <span>Sobre mí</span>
+    </div>
+    <span class="section-label">Mi historia</span>
+    <h1>Lic. Luciana Fleita</h1>
+    <p>Psicopedagoga integral con alma, comprometida con el bienestar de cada persona que acompaño.</p>
+  </div>
+</div>
+
+<!-- STORY -->
+<section>
+  <div class="container">
+    <div class="story-grid">
+      <div class="story-img-col reveal-left">
+        <div class="story-portrait">
+          <img src="img/logo.png" alt="Lic. Luciana Fleita">
+          <div class="quote-float">
+            <blockquote>"Amo compartir y acompañar"</blockquote>
+            <cite>— Lic. Luciana Fleita</cite>
+          </div>
+        </div>
+      </div>
+      <div class="story-text reveal-right">
+        <span class="section-label">Quién soy</span>
+        <h2>Una pasión que<br>se convierte en misión</h2>
+        <div class="divider" style="margin:14px 0 24px;"></div>
+        <p class="intro-p">
+          Soy Luciana Fleita, Licenciada en Psicopedagogía, Coach Ontológica, Acompañante en Biodescodificación, instructora de Yoga, bailarina y profesora de danzas. Pero antes que todo eso, soy alguien que ama profundamente acompañar procesos de transformación.
+        </p>
+        <p>
+          Mi recorrido comenzó hace más de 15 años, cuando comprendí que el aprendizaje va mucho más allá de lo académico. Que aprender es un proceso emocional, vincular, corporal y espiritual. Desde entonces, me dediqué a construir un abordaje integral que acompañe a cada persona en su totalidad.
+        </p>
+        <p>
+          Trabajo con niños, adolescentes y adultos en forma presencial en Andresito, Misiones, y de manera virtual para todo el país. Cada proceso es único. Cada persona merece ser vista en su singularidad.
+        </p>
+        <p>
+          Soy también creadora del método <strong>Lubell-Yoga</strong> y de <strong>LF Bienestar Natural</strong>, emprendimientos que nacen de mi convicción de que el bienestar es un camino integral: mente, cuerpo y emoción.
+        </p>
+
+        <div class="timeline">
+          <p class="timeline-title"><i class="fas fa-road"></i> Mi trayectoria</p>
+          <div class="tl-item reveal delay-1">
+            <div class="tl-icon"><i class="fas fa-graduation-cap"></i></div>
+            <div class="tl-body">
+              <h4>Licenciatura en Psicopedagogía</h4>
+              <p>Formación universitaria completa con especialización en diagnóstico y tratamiento psicopedagógico.</p>
+            </div>
+          </div>
+          <div class="tl-item reveal delay-2">
+            <div class="tl-icon"><i class="fas fa-baby"></i></div>
+            <div class="tl-body">
+              <h4>Auxiliar en Estimulación Temprana</h4>
+              <p>Especialización en el desarrollo integral de los primeros años de vida.</p>
+            </div>
+          </div>
+          <div class="tl-item reveal delay-3">
+            <div class="tl-icon"><i class="fas fa-brain"></i></div>
+            <div class="tl-body">
+              <h4>Coach Ontológico Profesional</h4>
+              <p>Certificación como coach ontológica para acompañar procesos de transformación personal profunda.</p>
+            </div>
+          </div>
+          <div class="tl-item reveal delay-4">
+            <div class="tl-icon"><i class="fas fa-dna"></i></div>
+            <div class="tl-body">
+              <h4>Acompañante en Biodescodificación</h4>
+              <p>Certificación en biodescodificación para un abordaje integral de los bloqueos emocionales.</p>
+            </div>
+          </div>
+          <div class="tl-item reveal">
+            <div class="tl-icon"><i class="fas fa-spa"></i></div>
+            <div class="tl-body">
+              <h4>Yoga, Zen Shiatsu y Danza</h4>
+              <p>Instructora certificada de yoga y zen shiatsu. Bailarina y profesora de danzas con años de práctica.</p>
+            </div>
+          </div>
+          <div class="tl-item reveal">
+            <div class="tl-icon"><i class="fas fa-seedling"></i></div>
+            <div class="tl-body">
+              <h4>Emprendimientos de bienestar</h4>
+              <p>Creadora del método Lubell-Yoga y LF Bienestar Natural, propuestas únicas desde el bienestar integral.</p>
+            </div>
+          </div>
+        </div>
+
+        <a href="contacto.html" class="btn btn-primary"><i class="fas fa-calendar-check"></i> Agendar sesión con Luciana</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VALUES -->
+<section class="values-section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label">Mis pilares</span>
+      <h2 class="section-title">Lo que guía mi trabajo</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="values-grid">
+      <div class="value-card reveal delay-1">
+        <div class="ico"><i class="fas fa-heart"></i></div>
+        <h4>Amor por la profesión</h4>
+        <p>Cada sesión, cada clase y cada consultoría está impregnada de genuino amor por acompañar procesos.</p>
+      </div>
+      <div class="value-card reveal delay-2">
+        <div class="ico"><i class="fas fa-eye"></i></div>
+        <h4>Mirada integral</h4>
+        <p>No solo el síntoma, sino el ser completo: emociones, vínculos, cuerpo, historia y contexto.</p>
+      </div>
+      <div class="value-card reveal delay-3">
+        <div class="ico"><i class="fas fa-hands-helping"></i></div>
+        <h4>Acompañamiento real</h4>
+        <p>Presente en cada etapa del proceso, con seguimiento personalizado y herramientas concretas.</p>
+      </div>
+      <div class="value-card reveal delay-4">
+        <div class="ico"><i class="fas fa-star"></i></div>
+        <h4>Excelencia profesional</h4>
+        <p>15 años de trayectoria, formación continua y el compromiso permanente con los mejores resultados.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CREDENTIALS -->
+<section class="credentials-section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label">Formación y certificaciones</span>
+      <h2 class="section-title">Mi Formación</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="credentials-grid">
+      <div class="cred-group reveal delay-1">
+        <h3><i class="fas fa-university"></i> Formación Académica</h3>
+        <ul>
+          <li><i class="fas fa-check-circle"></i>Licenciatura en Psicopedagogía</li>
+          <li><i class="fas fa-check-circle"></i>Auxiliar en Estimulación Temprana</li>
+          <li><i class="fas fa-check-circle"></i>Coach Ontológico Profesional</li>
+          <li><i class="fas fa-check-circle"></i>Acompañante certificada en Biodescodificación</li>
+        </ul>
+      </div>
+      <div class="cred-group reveal delay-2">
+        <h3><i class="fas fa-spa"></i> Bienestar y Movimiento</h3>
+        <ul>
+          <li><i class="fas fa-check-circle"></i>Instructora de Yoga certificada</li>
+          <li><i class="fas fa-check-circle"></i>Instructora de Zen Shiatsu</li>
+          <li><i class="fas fa-check-circle"></i>Bailarina y profesora de danzas</li>
+          <li><i class="fas fa-check-circle"></i>Creadora del método Lubell-Yoga</li>
+        </ul>
+      </div>
+      <div class="cred-group reveal delay-1">
+        <h3><i class="fas fa-briefcase"></i> Áreas de especialización</h3>
+        <ul>
+          <li><i class="fas fa-check-circle"></i>Diagnóstico y tratamiento psicopedagógico</li>
+          <li><i class="fas fa-check-circle"></i>Orientación y reorientación vocacional</li>
+          <li><i class="fas fa-check-circle"></i>Técnicas de estudio y organización</li>
+          <li><i class="fas fa-check-circle"></i>Psicopedagogía laboral – PPI/DUA</li>
+        </ul>
+      </div>
+      <div class="cred-group reveal delay-2">
+        <h3><i class="fas fa-seedling"></i> Emprendimientos</h3>
+        <ul>
+          <li><i class="fas fa-check-circle"></i>Creadora de LF Bienestar Natural</li>
+          <li><i class="fas fa-check-circle"></i>Creadora del método Lubell-Yoga</li>
+          <li><i class="fas fa-check-circle"></i>Plataforma Psicopeconalma de cursos online</li>
+          <li><i class="fas fa-check-circle"></i>13+ años de trayectoria activa</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT CTA -->
+<section>
+  <div class="container">
+    <div class="about-cta reveal">
+      <span style="font-family:var(--font-script);font-size:1.4rem;opacity:.85;">¿Querés conocernos?</span>
+      <h3>Comenzá tu proceso hoy</h3>
+      <p>Agendá una consulta y descubrí cómo puedo acompañarte en tu camino de aprendizaje y bienestar.</p>
+      <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;">
+        <a href="contacto.html" class="btn btn-white"><i class="fas fa-calendar-check"></i>Agendar sesión</a>
+        <a href="https://wa.me/5493757503451" target="_blank" class="btn" style="background:rgba(255,255,255,0.15);color:white;border:2px solid rgba(255,255,255,0.4);">
+          <i class="fab fa-whatsapp"></i>Escribir por WhatsApp
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-simple">
+      <div class="footer-logo-row">
+        <img src="img/logo.png" alt="Psicopeconalma">
+        <strong>Psicopeconalma</strong>
+      </div>
+      <p class="footer-tagline">Lic. Luciana Fleita · Psicopedagoga Integral · Andresito, Misiones</p>
+      <nav class="footer-nav-links">
+        <a href="index.html">Inicio</a>
+        <a href="sobre-mi.html">Sobre mí</a>
+        <a href="servicios.html">Servicios</a>
+        <a href="cursos.html">Cursos</a>
+        <a href="integral-tips.html">Integral Tips</a>
+        <a href="testimonios.html">Testimonios</a>
+        <a href="contacto.html">Contacto</a>
+      </nav>
+      <div class="social-links">
+        <a href="https://www.instagram.com/psicope.conalma/" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="https://wa.me/5493757503451" target="_blank" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+      </div>
+      <hr class="footer-divider">
+      <p class="footer-copy">Psicopeconalma · 2026</p>
+    </div>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/5493757503451" target="_blank"><i class="fab fa-whatsapp"></i></a>
+<script src="js/main.js"></script>
+</body>
+</html>

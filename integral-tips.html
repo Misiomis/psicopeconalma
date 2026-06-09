@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Integral Tips – Psicopeconalma | Lic. Luciana Fleita</title>
+  <meta name="description" content="Recursos, consejos y herramientas prácticas para tu bienestar, aprendizaje y vida integral. Por Lic. Luciana Fleita.">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    /* ── Categories bar ── */
+    .cats-bar {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      padding: 0;
+      position: sticky;
+      top: 72px;
+      z-index: 100;
+    }
+    .cats-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 28px;
+      display: flex;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .cats-inner::-webkit-scrollbar { display: none; }
+    .cat-tab {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 14px 18px;
+      font-size: 0.87rem;
+      font-weight: 500;
+      color: var(--text-light);
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      transition: var(--transition);
+      white-space: nowrap;
+      background: none;
+    }
+    .cat-tab:hover { color: var(--pink); }
+    .cat-tab.active { color: var(--pink); border-bottom-color: var(--pink); font-weight: 600; }
+    .cat-tab i { font-size: 0.85rem; }
+
+    /* ── Featured tip ── */
+    .featured-tip {
+      background: linear-gradient(135deg, var(--pink-pale), var(--pink-light));
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      margin-bottom: 56px;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      border: 1px solid var(--border);
+    }
+    .featured-tip-body {
+      padding: 48px 44px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .featured-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--pink);
+      color: white;
+      padding: 6px 14px;
+      border-radius: 50px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+      width: fit-content;
+    }
+    .featured-tip-body h2 { font-size: 1.9rem; color: var(--dark); margin-bottom: 14px; line-height: 1.3; }
+    .featured-tip-body p  { color: var(--text-light); line-height: 1.85; margin-bottom: 24px; }
+    .featured-tip-visual {
+      background: linear-gradient(145deg, rgba(228,22,107,0.12), rgba(228,22,107,0.05));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px;
+      font-size: 8rem;
+    }
+
+    /* ── Tips grid ── */
+    .tips-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+    .tip-card {
+      background: white;
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+    }
+    .tip-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow);
+      border-color: rgba(228,22,107,0.2);
+    }
+    .tip-header {
+      padding: 24px 24px 0;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+    }
+    .tip-cat-chip {
+      padding: 5px 12px;
+      border-radius: 50px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+    .chip-aprendizaje { background: var(--pink-light); color: var(--pink); }
+    .chip-bienestar   { background: var(--gold-pale);  color: #8a6200; }
+    .chip-familia     { background: #EDE7F6;            color: #6A1B9A; }
+    .chip-organizacion{ background: #E3F2FD;            color: #1565C0; }
+    .chip-estimulacion{ background: #E8F5E9;            color: #2E7D32; }
+    .chip-coaching    { background: #FBE9E7;            color: #BF360C; }
+
+    .tip-icon-box {
+      width: 44px; height: 44px;
+      border-radius: 12px;
+      background: var(--pink-light);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--pink);
+      font-size: 1.1rem;
+    }
+    .tip-body {
+      padding: 18px 24px 24px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .tip-body h3 { font-size: 1.02rem; color: var(--dark); margin-bottom: 10px; line-height: 1.4; }
+    .tip-body p  { font-size: 0.87rem; color: var(--text-light); line-height: 1.75; flex: 1; }
+    .tip-footer {
+      padding: 14px 24px;
+      border-top: 1px solid rgba(0,0,0,0.05);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .tip-meta { font-size: 0.78rem; color: var(--text-light); display: flex; align-items: center; gap: 6px; }
+    .tip-meta i { color: var(--pink-soft); }
+    .tip-read-more {
+      font-size: 0.82rem;
+      color: var(--pink);
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      transition: var(--transition);
+    }
+    .tip-card:hover .tip-read-more { gap: 8px; }
+
+    /* ── Tips content (expanded view placeholder) ── */
+    .tip-full {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 56px 0;
+    }
+    .tip-full h2 { font-size: 2rem; color: var(--dark); margin-bottom: 20px; }
+    .tip-full p  { color: var(--text-light); line-height: 1.9; margin-bottom: 18px; }
+    .tip-full ul li { padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 0.95rem; color: var(--text); display: flex; gap: 10px; }
+    .tip-full ul li i { color: var(--pink); margin-top: 3px; }
+
+    /* ── Newsletter strip ── */
+    .newsletter {
+      background: var(--dark);
+      padding: 64px 0;
+      text-align: center;
+    }
+    .newsletter h2 { color: white; font-size: 2rem; margin-bottom: 10px; }
+    .newsletter p  { color: rgba(255,255,255,0.6); margin-bottom: 28px; }
+    .newsletter-form {
+      display: flex;
+      max-width: 480px;
+      margin: 0 auto;
+      gap: 0;
+      border-radius: 50px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.1);
+      background: rgba(255,255,255,0.05);
+    }
+    .newsletter-form input {
+      flex: 1;
+      padding: 16px 22px;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: white;
+      font-family: var(--font-main);
+      font-size: 0.9rem;
+    }
+    .newsletter-form input::placeholder { color: rgba(255,255,255,0.4); }
+    .newsletter-form button {
+      padding: 16px 28px;
+      background: var(--pink);
+      color: white;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: var(--transition);
+      border: none;
+    }
+    .newsletter-form button:hover { background: var(--pink-dark); }
+
+    /* ── Sidebar tips layout ── */
+    .tips-with-sidebar {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 40px;
+      align-items: start;
+    }
+    .sidebar-card {
+      background: white;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      padding: 28px;
+      margin-bottom: 24px;
+    }
+    .sidebar-card h4 {
+      font-size: 1rem;
+      color: var(--dark);
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--pink-light);
+    }
+    .sidebar-tip-item {
+      display: flex;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(0,0,0,0.05);
+    }
+    .sidebar-tip-item:last-child { border-bottom: none; }
+    .sidebar-tip-item .num {
+      font-family: var(--font-head);
+      font-size: 1.3rem;
+      color: var(--pink-light);
+      font-weight: 700;
+      line-height: 1;
+      min-width: 28px;
+    }
+    .sidebar-tip-item p { font-size: 0.85rem; color: var(--text); line-height: 1.5; }
+    .sidebar-cat-list { display: flex; flex-direction: column; gap: 8px; }
+    .sidebar-cat-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 13px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      color: var(--text);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .sidebar-cat-item:hover { background: var(--pink-pale); color: var(--pink); }
+    .sidebar-cat-item span { font-size: 0.78rem; color: var(--text-light); }
+
+    @media (max-width: 1024px) { .tips-with-sidebar { grid-template-columns: 1fr; } }
+    @media (max-width: 768px)  { .tips-grid { grid-template-columns: repeat(2,1fr); } .featured-tip { grid-template-columns: 1fr; } .featured-tip-visual { display: none; } }
+    @media (max-width: 540px)  { .tips-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <img src="img/logo.png" alt="Luciana Fleita">
+      <div class="nav-brand"><strong>Psicopeconalma</strong><span>Lic. Luciana Fleita</span></div>
+    </a>
+    <button class="hamburger"><span></span><span></span><span></span></button>
+    <ul class="nav-menu">
+      <li><a href="index.html">Inicio</a></li>
+      <li><a href="sobre-mi.html">Sobre mí</a></li>
+      <li><a href="servicios.html">Servicios</a></li>
+      <li><a href="cursos.html">Cursos</a></li>
+      <li><a href="integral-tips.html" class="active">Integral Tips</a></li>
+      <li><a href="testimonios.html">Testimonios</a></li>
+      <li><a href="contacto.html" class="nav-btn">Agendar sesión</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <div class="container">
+    <div class="breadcrumb"><a href="index.html">Inicio</a><span>›</span><span>Integral Tips</span></div>
+    <span class="section-label">Recursos y consejos</span>
+    <h1>Integral Tips</h1>
+    <p>Herramientas prácticas para tu bienestar, aprendizaje y crecimiento personal.</p>
+  </div>
+</div>
+
+<!-- CATEGORIES BAR -->
+<div class="cats-bar">
+  <div class="cats-inner">
+    <button class="cat-tab active"><i class="fas fa-th"></i>Todos</button>
+    <button class="cat-tab"><i class="fas fa-book-open"></i>Aprendizaje</button>
+    <button class="cat-tab"><i class="fas fa-heart"></i>Bienestar</button>
+    <button class="cat-tab"><i class="fas fa-users"></i>Familia</button>
+    <button class="cat-tab"><i class="fas fa-calendar-check"></i>Organización</button>
+    <button class="cat-tab"><i class="fas fa-baby"></i>Estimulación</button>
+    <button class="cat-tab"><i class="fas fa-lightbulb"></i>Coaching</button>
+  </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<section>
+  <div class="container">
+    <div class="tips-with-sidebar">
+      <div>
+        <!-- Featured -->
+        <div class="featured-tip reveal">
+          <div class="featured-tip-body">
+            <span class="featured-badge"><i class="fas fa-star"></i>Destacado</span>
+            <h2>El verdadero éxito no siempre hace ruido</h2>
+            <p>A veces el éxito es poder dormir tranquilo. Es sentir paz con las decisiones que tomaste. Es mirarte al espejo y reconocerte. Es estar donde querés estar, sin traicionarte. Es elegir desde la coherencia y no desde el miedo.</p>
+            <p>El éxito también es sanar, poner límites, cambiar de rumbo si hace falta. Es vivir con calma interior, aunque afuera todo sea movimiento.</p>
+            <a href="#" class="btn btn-primary" style="width:fit-content;">Leer completo</a>
+          </div>
+          <div class="featured-tip-visual">🌸</div>
+        </div>
+
+        <!-- Tips grid -->
+        <div class="tips-grid">
+
+          <div class="tip-card reveal delay-1">
+            <div class="tip-header">
+              <span class="tip-cat-chip chip-aprendizaje">Aprendizaje</span>
+              <div class="tip-icon-box"><i class="fas fa-book-open"></i></div>
+            </div>
+            <div class="tip-body">
+              <h3>Cómo crear un ambiente de estudio libre de distractores</h3>
+              <p>El ambiente es fundamental para el aprendizaje. Debe ser simple, ordenado, con bajo nivel de estímulos y luz adecuada. Pequeños cambios marcan una gran diferencia en la concentración.</p>
+            </div>
+            <div class="tip-footer">
+              <span class="tip-meta"><i class="fas fa-clock"></i>3 min de lectura</span>
+              <span class="tip-read-more">Leer más <i class="fas fa-arrow-right"></i></span>
+            </div>
+          </div>
+
+          <div class="tip-card reveal delay-2">
+            <div class="tip-header">
+              <span class="tip-cat-chip chip-bienestar">Bienestar</span>
+              <div class="tip-icon-box" style="background:var(--gold-pale);color:var(--gold);"><i class="fas fa-spa"></i></div>
+            </div>
+            <div class="tip-body">
+              <h3>Patrones limitantes: reconocelos y transformalos</h3>
+              <p>Los patrones que repetimos sin darnos cuenta muchas veces nos alejan de lo que queremos. El primer paso es la conciencia: identificar cuándo actuamos en piloto automático.</p>
+            </div>
+            <div class="tip-footer">
+              <span class="tip-meta"><i class="fas fa-clock"></i>4 min de lectura</span>
+              <span class="tip-read-more">Leer más <i class="fas fa-arrow-right"></i></span>
+            </div>
+          </div>
+
+          <div class="tip-card reveal delay-3">
+            <div class="tip-header">
+              <span class="tip-cat-chip chip-familia">Familia</span>
+              <div class="tip-icon-box" style="background:#EDE7F6;color:#6A1B9A;"><i class="fas fa-heart"></i></div>
+            </div>
+            <div class="tip-body">
+              <h3>Acompañar a tus hijos en la orientación vocacional</h3>
+              <p>La presión y el miedo a elegir mal son de los mayores obstáculos en los jóvenes. Tu rol como padre o madre es escuchar, no dirigir. Así podés acompañar este proceso.</p>
+            </div>
+            <div class="tip-footer">
+              <span class="tip-meta"><i class="fas fa-clock"></i>5 min de lectura</span>
+              <span class="tip-read-more">Leer más <i class="fas fa-arrow-right"></i></span>
+            </div>
+          </div>
+
+          <div class="tip-card reveal delay-1">
+            <div class="tip-header">
+              <span class="tip-cat-chip chip-organizacion">Organización</span>
+              <div class="tip-icon-box" style="background:#E3F2FD;color:#1565C0;"><i class="fas fa-calendar-check"></i></div>
+            </div>
+            <div class="tip-body">
+              <h3>5 hábitos matinales que cambian tu día</h3>
+              <p>Las primeras horas del día tienen un poder enorme sobre cómo te sentís el resto. Una rutina matinal intencional puede transformar tu energía, foco y bienestar.</p>
+            </div>
+            <div class="tip-footer">
+              <span class="tip-meta"><i class="fas fa-clock"></i>3 min de lectura</span>
+              <span class="tip-read-more">Leer más <i class="fas fa-arrow-right"></i></span>
+            </div>
+          </div>
+
+          <div class="tip-card reveal delay-2">
+            <div class="tip-header">
+              <span class="tip-cat-chip chip-estimulacion">Estimulación</span>
+              <div class="tip-icon-box" style="background:#E8F5E9;color:#2E7D32;"><i class="fas fa-baby"></i></div>
+            </div>
+            <div class="tip-body">
+              <h3>Juegos para estimular el lenguaje en niños de 2 a 4 años</h3>
+              <p>El juego es el lenguaje natural de los niños. Estos juegos sencillos y creativos ayudan a estimular el desarrollo del lenguaje en la edad inicial.</p>
+            </div>
+            <div class="tip-footer">
+              <span class="tip-meta"><i class="fas fa-clock"></i>4 min de lectura</span>
+              <span class="tip-read-more">Leer más <i class="fas fa-arrow-right"></i></span>
+            </div>
+          </div>
+
+          <div class="tip-card reveal delay-3">
+            <div class="tip-header">
+              <span class="tip-cat-chip chip-coaching">Coaching</span>
+              <div class="tip-icon-box" style="background:#FBE9E7;color:#BF360C;"><i class="fas fa-lightbulb"></i></div>
+            </div>
+            <div class="tip-body">
+              <h3>Cómo tomar decisiones desde la claridad y no desde el miedo</h3>
+              <p>Muchas decisiones que tomamos están guiadas por el miedo o la urgencia. Aprender a pausar, respirar y conectar con tus valores te da acceso a una brújula interna poderosa.</p>
+            </div>
+            <div class="tip-footer">
+              <span class="tip-meta"><i class="fas fa-clock"></i>5 min de lectura</span>
+              <span class="tip-read-more">Leer más <i class="fas fa-arrow-right"></i></span>
+            </div>
+          </div>
+
+          <div class="tip-card reveal delay-1">
+            <div class="tip-header">
+              <span class="tip-cat-chip chip-aprendizaje">Aprendizaje</span>
+              <div class="tip-icon-box"><i class="fas fa-brain"></i></div>
+            </div>
+            <div class="tip-body">
+              <h3>¿Qué es la Biodescodificación y cómo puede ayudarte?</h3>
+              <p>La biodescodificación trabaja el origen emocional detrás de ciertos síntomas y bloqueos. Es un enfoque que complementa el trabajo psicopedagógico con una mirada más profunda.</p>
+            </div>
+            <div class="tip-footer">
+              <span class="tip-meta"><i class="fas fa-clock"></i>6 min de lectura</span>
+              <span class="tip-read-more">Leer más <i class="fas fa-arrow-right"></i></span>
+            </div>
+          </div>
+
+          <div class="tip-card reveal delay-2">
+            <div class="tip-header">
+              <span class="tip-cat-chip chip-familia">Familia</span>
+              <div class="tip-icon-box" style="background:#EDE7F6;color:#6A1B9A;"><i class="fas fa-users"></i></div>
+            </div>
+            <div class="tip-body">
+              <h3>Cómo acompañar a un hijo con dificultades de aprendizaje</h3>
+              <p>Descubrir que tu hijo tiene dificultades en el aprendizaje puede generar angustia. Estos consejos te ayudan a acompañarlo desde el amor y la comprensión.</p>
+            </div>
+            <div class="tip-footer">
+              <span class="tip-meta"><i class="fas fa-clock"></i>5 min de lectura</span>
+              <span class="tip-read-more">Leer más <i class="fas fa-arrow-right"></i></span>
+            </div>
+          </div>
+
+          <div class="tip-card reveal delay-3">
+            <div class="tip-header">
+              <span class="tip-cat-chip chip-bienestar">Bienestar</span>
+              <div class="tip-icon-box" style="background:var(--gold-pale);color:var(--gold);"><i class="fas fa-moon"></i></div>
+            </div>
+            <div class="tip-body">
+              <h3>Por qué dormir bien es el primer hábito de bienestar</h3>
+              <p>El sueño es el pilar invisible del bienestar integral. Influye en el aprendizaje, el humor, la toma de decisiones y hasta en el sistema inmune. ¿Estás durmiendo bien?</p>
+            </div>
+            <div class="tip-footer">
+              <span class="tip-meta"><i class="fas fa-clock"></i>4 min de lectura</span>
+              <span class="tip-read-more">Leer más <i class="fas fa-arrow-right"></i></span>
+            </div>
+          </div>
+
+        </div>
+        <!-- Load more -->
+        <div style="text-align:center;margin-top:40px;">
+          <button class="btn btn-outline">Cargar más tips</button>
+        </div>
+      </div>
+
+      <!-- Sidebar -->
+      <aside>
+        <div class="sidebar-card reveal">
+          <h4><i class="fas fa-fire" style="color:var(--pink);margin-right:8px;"></i>Tips más leídos</h4>
+          <div>
+            <div class="sidebar-tip-item">
+              <span class="num">01</span>
+              <p>El ambiente de estudio libre de distractores</p>
+            </div>
+            <div class="sidebar-tip-item">
+              <span class="num">02</span>
+              <p>Hábitos matinales que cambian tu día</p>
+            </div>
+            <div class="sidebar-tip-item">
+              <span class="num">03</span>
+              <p>Cómo acompañar a un hijo con dificultades</p>
+            </div>
+            <div class="sidebar-tip-item">
+              <span class="num">04</span>
+              <p>Tomar decisiones desde la claridad</p>
+            </div>
+          </div>
+        </div>
+        <div class="sidebar-card reveal delay-1">
+          <h4><i class="fas fa-tags" style="color:var(--pink);margin-right:8px;"></i>Categorías</h4>
+          <div class="sidebar-cat-list">
+            <div class="sidebar-cat-item"><span><i class="fas fa-book-open" style="margin-right:8px;color:var(--pink);"></i>Aprendizaje</span><span>4</span></div>
+            <div class="sidebar-cat-item"><span><i class="fas fa-heart" style="margin-right:8px;color:var(--gold);"></i>Bienestar</span><span>3</span></div>
+            <div class="sidebar-cat-item"><span><i class="fas fa-users" style="margin-right:8px;color:#6A1B9A;"></i>Familia</span><span>3</span></div>
+            <div class="sidebar-cat-item"><span><i class="fas fa-calendar-check" style="margin-right:8px;color:#1565C0;"></i>Organización</span><span>2</span></div>
+            <div class="sidebar-cat-item"><span><i class="fas fa-baby" style="margin-right:8px;color:#2E7D32;"></i>Estimulación</span><span>2</span></div>
+            <div class="sidebar-cat-item"><span><i class="fas fa-lightbulb" style="margin-right:8px;color:#BF360C;"></i>Coaching</span><span>2</span></div>
+          </div>
+        </div>
+        <div class="sidebar-card reveal delay-2" style="background:linear-gradient(135deg,var(--pink),var(--pink-dark));border-color:transparent;">
+          <h4 style="color:white;border-bottom-color:rgba(255,255,255,0.2);">¿Necesitás un acompañamiento personalizado?</h4>
+          <p style="color:rgba(255,255,255,0.8);font-size:0.88rem;line-height:1.7;margin-bottom:16px;">Los tips son un punto de partida. Para un proceso real y profundo, agendá una sesión.</p>
+          <a href="contacto.html" class="btn btn-white" style="width:100%;justify-content:center;font-size:0.88rem;">Agendar sesión</a>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="newsletter">
+  <div class="container">
+    <span style="font-family:var(--font-script);font-size:1.4rem;color:var(--pink-soft);">Mantenete al día</span>
+    <h2>Recibí nuevos tips</h2>
+    <p>Suscribite y recibí recursos, consejos y contenido exclusivo directamente en tu mail.</p>
+    <form class="newsletter-form" onsubmit="return false;">
+      <input type="email" placeholder="Tu correo electrónico...">
+      <button type="submit">Suscribirme</button>
+    </form>
+    <p style="font-size:0.78rem;color:rgba(255,255,255,0.35);margin-top:12px;">Sin spam. Podés darte de baja cuando quieras.</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-simple">
+      <div class="footer-logo-row">
+        <img src="img/logo.png" alt="Psicopeconalma">
+        <strong>Psicopeconalma</strong>
+      </div>
+      <p class="footer-tagline">Lic. Luciana Fleita · Psicopedagoga Integral · Andresito, Misiones</p>
+      <nav class="footer-nav-links">
+        <a href="index.html">Inicio</a>
+        <a href="sobre-mi.html">Sobre mí</a>
+        <a href="servicios.html">Servicios</a>
+        <a href="cursos.html">Cursos</a>
+        <a href="integral-tips.html">Integral Tips</a>
+        <a href="testimonios.html">Testimonios</a>
+        <a href="contacto.html">Contacto</a>
+      </nav>
+      <div class="social-links">
+        <a href="https://www.instagram.com/psicope.conalma/" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="https://wa.me/5493757503451" target="_blank" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+      </div>
+      <hr class="footer-divider">
+      <p class="footer-copy">Psicopeconalma · 2026</p>
+    </div>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/5493757503451" target="_blank"><i class="fab fa-whatsapp"></i></a>
+<script src="js/main.js"></script>
+<script>
+  // category filter tabs
+  document.querySelectorAll('.cat-tab').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.cat-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    });
+  });
+</script>
+</body>
+</html>
